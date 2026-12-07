@@ -108,7 +108,17 @@
 
   /* ---------- count-up stats ---------- */
   var nums = document.querySelectorAll("[data-count]");
-  if (nums.length && "IntersectionObserver" in window) {
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (nums.length && "IntersectionObserver" in window && !reduceMotion) {
+    // The markup carries the FINAL values, so no-JS, no-IO and
+    // reduced-motion visitors all see the truth (perfection pass
+    // 2026-12-07: the numbers used to sit at 0 until this animation
+    // ran). Only now — JS + IO confirmed — rewind to 0 and let the
+    // count-up enhance the values on its way back up.
+    nums.forEach(function (el) {
+      el.textContent = "0" + (el.getAttribute("data-suffix") || "");
+    });
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
