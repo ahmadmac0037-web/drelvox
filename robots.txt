@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmadmac0037-web.github.io/drelvo/sitemap.xml
+Sitemap: https://ahmadmac0037-web.github.io/drelvox/sitemap.xml

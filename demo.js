@@ -1,5 +1,5 @@
 /* ============================================================
-   DRELVO — character switcher demo (characters.html)
+   DRELVOX — character switcher demo (characters.html)
    A simplified, static mirror of the app's character stage:
    pick a look, and the stage portrait moves through its
    expression set — listening, thinking, talking, happy.

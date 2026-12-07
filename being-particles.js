@@ -1,4 +1,4 @@
-/* Drelvo — live particle beings.
+/* Drelvox — live particle beings.
  *
  * Turns a being's static artwork into a living point cloud, the same
  * idea as the app: the <img> is sampled into thousands of dots, and

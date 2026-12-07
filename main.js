@@ -1,5 +1,5 @@
 /* ============================================================
-   DRELVO — shared site behaviour
+   DRELVOX — shared site behaviour
    Starfield, scroll reveals, parallax orb, FAQ, counters.
    ============================================================ */
 (function () {
@@ -155,7 +155,7 @@
     });
   }
 
-  /* ---------- "A day with Drelvo" timeline line ---------- */
+  /* ---------- "A day with Drelvox" timeline line ---------- */
   var day = document.querySelector(".day");
   if (day) {
     if ("IntersectionObserver" in window &&
@@ -200,7 +200,7 @@
   /* ---------- share ---------- */
   document.querySelectorAll(".share-native").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var data = { title: document.title, text: "Someone lives in your Mac now — meet Drelvo, an AI character who talks with you, remembers you, and helps around your Mac.", url: window.location.href };
+      var data = { title: document.title, text: "Someone lives in your Mac now — meet Drelvox, an AI character who talks with you, remembers you, and helps around your Mac.", url: window.location.href };
       if (navigator.share) { navigator.share(data).catch(function () {}); }
       else if (navigator.clipboard) {
         navigator.clipboard.writeText(data.url).then(function () {

@@ -1,5 +1,5 @@
 /* ============================================================
-   DRELVO — account backend config (public values only).
+   DRELVOX — account backend config (public values only).
 
    The account backend is a Supabase project (ref
    mbrureyzghbyjjdtrmph). Its Project URL and anon key live here:

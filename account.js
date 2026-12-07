@@ -1,5 +1,5 @@
 /* ============================================================
-   DRELVO — account page behaviour (account.html)
+   DRELVOX — account page behaviour (account.html)
 
    Plain fetch against the Supabase project configured in
    auth-config.js (window.DRELVO_AUTH) — no SDK, no CDN, and no
@@ -121,9 +121,9 @@
       }
     });
     var owns = [];
-    if (lifetime) owns.push("Drelvo Lifetime — yours for life, on up to 3 Macs");
-    if (power) owns.push("Drelvo Cloud Power");
-    else if (basic) owns.push("Drelvo Cloud Basic");
+    if (lifetime) owns.push("Drelvox Lifetime — yours for life, on up to 3 Macs");
+    if (power) owns.push("Drelvox Cloud Power");
+    else if (basic) owns.push("Drelvox Cloud Basic");
     packs.forEach(function (p) { owns.push(p); });
     return owns;
   }
