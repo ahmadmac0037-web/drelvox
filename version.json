@@ -1,16 +1,1 @@
-{
-  "version": "1.1.1",
-  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v1.1.1/Drelvo.zip",
-  "sha256": "7dd8b3e7b07a449550546be611fa942e0a3ad2ead92f1ed65749f16e1d3c197c",
-  "notes": "Naya Voice Message: ab chat mein apni awaaz record karke bhej sakte ho \u2014 Drelvox use sunta hai, samajhta hai, aur jawab screen par bhi deta hai aur bol kar bhi. Text chat (ChatGPT style type karke baat) aur awaaz ka poora nizam is update mein dobara check karke pakka kiya gaya hai.",
-  "published": "2026-12-03T16:23:25Z",
-  "mobile": {
-    "version": "0.1.0",
-    "platform": "android",
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.0/Drelvo-Android-0.1.0.apk",
-    "sha256": "0078028a34f67a1aea5d580455e08d1b6a07fed9379b57a0015dd1c70b4b17e0",
-    "size_bytes": 4848088,
-    "notes": "Drelvox Mobile 0.1.0 \u2014 the free Android app. Pairs with Drelvox on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.",
-    "published": "2026-12-02"
-  }
-}
+{"mobile":{"notes":"Drelvox Mobile 0.1.0 — the free Android app. Pairs with Drelvox on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.","platform":"android","published":"2026-12-02","sha256":"0078028a34f67a1aea5d580455e08d1b6a07fed9379b57a0015dd1c70b4b17e0","size_bytes":4848088,"url":"https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.0/Drelvo-Android-0.1.0.apk","version":"0.1.0"},"notes":"Tier rules: connectors are Premium-only (Lifetime or a Cloud plan) and the free tier now includes 30 messages a day, shown in Usage & Health. Plus the in-app name is now Drelvox everywhere you see it.","published":"2026-12-09T15:32:06Z","sha256":"93d17d4007f41f146ddbaa6ea464861c4c82ee658244de77a1f51f1582753336","url":"https://github.com/ahmadmac0037-web/drelvox/releases/download/v1.1.2/Drelvo.zip","version":"1.1.2"}
