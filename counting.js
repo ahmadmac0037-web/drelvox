@@ -18,6 +18,9 @@
    Only counts on the live site, so local previews and tests
    never inflate the numbers. Fire-and-forget: a blocked or
    failed request never affects the page or the click.
+   NOTE (2026-12-11 fix): fetch GET only — sendBeacon sends a
+   POST, which Abacus answers with a 308 to a 403 page, so
+   beacon counts never landed. Verified live 2026-12-11.
    ============================================================ */
 (function () {
   "use strict";
@@ -28,9 +31,6 @@
 
   function count(name) {
     var url = BASE + name;
-    try {
-      if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
-    } catch (e) { /* fall through to fetch */ }
     try {
       fetch(url, { method: "GET", mode: "no-cors", keepalive: true })
         .catch(function () {});
