@@ -9,7 +9,7 @@
 
   var CHARACTERS = [
     { id: "nyra", name: "Nyra", gender: "female", tier: "free", tierLabel: "Free · Every account",
-      persona: "Your default companion — warm, funny, and she remembers everything.",
+      persona: "Your default assistant — warm, funny, and she remembers everything.",
       voice: "Warm, friendly best-friend voice — natural conversational pace, expressive but never over the top." },
     { id: "luna", name: "Luna", gender: "female", tier: "premium", tierLabel: "Premium look",
       persona: "The calm one — a serene presence for quiet evenings and deep, unhurried talks.",
