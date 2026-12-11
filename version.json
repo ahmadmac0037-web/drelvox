@@ -1,16 +1,17 @@
 {
+  "version": "1.1.5",
+  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v1.1.5/Drelvo.zip",
+  "sha256": "0dd7a7a88b7e5a9583457728c63223575368c380b19d12ffaabbc063cd834864",
+  "size_bytes": 6278474,
+  "notes": "Fixes: manual/crypto licence keys now activate and verify with Drelvox Cloud; each being speaks in its own voice; phone pairing works end to end with the code shown in Settings; memory facts can be edited; picking a being syncs the desktop companion.",
+  "published": "2026-12-11T12:22:21Z",
   "mobile": {
-    "notes": "Drelvox Mobile 0.1.1 \u2014 the free Android app. Pairs with Drelvox on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.",
+    "version": "0.1.2",
     "platform": "android",
-    "published": "2026-12-11",
-    "sha256": "cf90156ef6f749f664ab1f298337c22f199a48da667ef40f4645e2786b69a3a9",
-    "size_bytes": 4848088,
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.1/Drelvox-Android-0.1.1.apk",
-    "version": "0.1.1"
-  },
-  "notes": "Fixes and polish: update checks and account links point at the new Drelvox home; Premium beings and connectors unlock correctly with your licence (Aurel stays free for everyone); a cancelled Cloud plan stays active until the end of the paid month; Cloud usage is counted and shown accurately; Drelvox now shows its proper name in Finder.",
-  "published": "2026-12-11T09:07:48Z",
-  "sha256": "fe8ad65361b4ae327fe385fdb3fd527a3e9092519a03260053baca756647f3ec",
-  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v1.1.4/Drelvo.zip",
-  "version": "1.1.4"
+    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.2/Drelvox-Android-0.1.2.apk",
+    "sha256": "c0ffd743a4e0965d7ab0aed70596417b0402927607ee8bc0bb3ccd5454569ad7",
+    "size_bytes": 4852184,
+    "notes": "Drelvox Mobile 0.1.2 \u2014 the free Android app. Pairs with Drelvox on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.",
+    "published": "2026-12-11"
+  }
 }
