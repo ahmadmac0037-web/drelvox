@@ -1,51 +1,29 @@
 /* ============================================================
-   DRELVOX — buy-button behaviour while payment is switched on
-   (2026-12-11).
+   DRELVOX — buy buttons -> Freemius checkout (2026-12-11).
 
-   Paddle rejected the Drelvox application on 2026-12-11
-   (AI/Bots & Chatbots category), so the Paddle overlay wiring
-   added earlier that day has been REMOVED: a rejected
-   account's checkout must never be what a visitor (or a
-   payment-provider reviewer) meets on a buy click.
+   Freemius is the merchant of record (product 48529). Each buy
+   button links straight to that plan's Freemius checkout; the
+   href in the HTML is already the checkout URL, so buying works
+   with JavaScript off too. This script only re-asserts the
+   correct URL per data-checkout-plan, as a safety net.
 
-   Until the replacement provider (Freemius) approves the
-   product and real checkout is wired here, pricing-page buy
-   buttons show an honest "payment opening soon" notice with
-   the support address. Homepage buy buttons are plain links
-   to pricing.html. counting.js keeps counting every buy
-   click via data-buy-count, exactly as before.
-
-   No fake success, no dead button, no third-party checkout
-   script loaded.
+   After payment Freemius emails a licence key; the buyer pastes
+   it in Drelvox Settings -> Licence key to unlock Premium.
+   counting.js keeps counting every buy click via data-buy-count.
+   No sandbox links here, ever.
    ============================================================ */
 (function () {
   "use strict";
 
-  var SUPPORT = "drelvosupport@gmail.com";
+  var CHECKOUT = {
+    "lifetime": "https://checkout.freemius.com/app/48529/plan/85782/licenses/3/",
+    "cloud-basic": "https://checkout.freemius.com/app/48529/plan/85783/",
+    "cloud-power": "https://checkout.freemius.com/app/48529/plan/85784/"
+  };
 
-  function notice(button, text) {
-    if (!button || !button.parentNode) return;
-    var box = button.parentNode.querySelector(".checkout-note");
-    if (!box) {
-      box = document.createElement("p");
-      box.className = "checkout-note";
-      box.setAttribute("role", "alert");
-      box.style.cssText =
-        "margin-top:14px;font-size:14px;line-height:1.55;" +
-        "color:var(--muted,#9aa3b2)";
-      button.parentNode.insertBefore(box, button.nextSibling);
-    }
-    box.textContent = text;
+  var buttons = document.querySelectorAll("[data-checkout-plan]");
+  for (var i = 0; i < buttons.length; i++) {
+    var url = CHECKOUT[buttons[i].getAttribute("data-checkout-plan")];
+    if (url) buttons[i].setAttribute("href", url);
   }
-
-  document.addEventListener("click", function (ev) {
-    var el = ev.target && ev.target.closest
-      ? ev.target.closest("[data-checkout-plan]") : null;
-    if (!el) return;
-    ev.preventDefault();
-    notice(el,
-      "Online payment is opening soon. Email " + SUPPORT +
-      " and we'll let you know the moment checkout is live — " +
-      "or help you buy directly.");
-  });
 })();
