@@ -153,8 +153,10 @@
         if (!owns.length) {
           var empty = document.createElement("li");
           empty.textContent =
-            "No purchases yet — anything you buy will appear here, " +
-            "on every Mac you sign in on.";
+            "No purchases are linked to this account yet. That is normal today: " +
+            "your emailed licence key is your proof of purchase — paste it in " +
+            "Drelvox Settings on each Mac to unlock Premium. Lost the key? " +
+            "Email drelvosupport@gmail.com from your purchase email.";
           list.appendChild(empty);
           return;
         }

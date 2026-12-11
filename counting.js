@@ -1,26 +1,33 @@
 /* ============================================================
-   DRELVOX — anonymous click / page-view counting (2026-12-10).
+   DRELVOX — anonymous click / page-view counting.
+   (2026-12-10 owner order; widened 2026-12-11 round-3 audit.)
 
-   Owner's order: know how many people click the buy/payment
-   buttons. Free route: the Abacus counter API
-   (abacus.jasoncameron.dev) — no account, no key, no cost.
-   (The Supabase route was checked first: the project exists,
-   but creating a site_events table needs dashboard/admin
-   access that is not available from here; the ready-to-run
-   SQL for that migration is in WEBSITE-GROWTH-STATUS.md.)
+   Free route: the Abacus counter API (abacus.jasoncameron.dev)
+   — no account, no key, no cost.
 
-   Privacy: NO personal data, NO cookies, NO fingerprinting.
-   Each event is just a counter name — pageview-home,
-   pageview-pricing, pageview-download, buy-lifetime-40,
-   buy-cloud-basic-10, buy-cloud-power-30. Nothing about the
-   visitor is sent or stored. Do Not Track is honoured.
+   What is counted (counter NAME only, nothing else sent by us):
+   - pageview-<page> for every page (home/pricing/download keep
+     their original counter names for continuity);
+   - buy clicks via [data-buy-count] (buy-lifetime-40 etc.);
+   - download-mac / download-android (release-asset links);
+   - support-email-click (mailto to support);
+   - utm-<source> when a launch link carries ?utm_source=…
+     (sanitised to [a-z0-9-], max 24 chars) so launch posts can
+     be told apart;
+   - ref-<host> for an external referrer host only (no path,
+     no query), sanitised the same way.
+   checkout.js additionally counts buy-method-card /
+   buy-method-crypto (panel opened — NOT a payment) and
+   buy-method-crypto-email (buyer clicked to email the hash).
 
-   Only counts on the live site, so local previews and tests
-   never inflate the numbers. Fire-and-forget: a blocked or
-   failed request never affects the page or the click.
-   NOTE (2026-12-11 fix): fetch GET only — sendBeacon sends a
-   POST, which Abacus answers with a 308 to a 403 page, so
-   beacon counts never landed. Verified live 2026-12-11.
+   Privacy, honestly: NO cookies, NO fingerprinting, no name or
+   email. But like any web request, Abacus necessarily receives
+   the visitor's IP address and browser user-agent when a
+   counter loads — the privacy page says exactly this.
+   Do Not Track is honoured. Live-host only, so local previews
+   and tests never inflate the numbers. Fire-and-forget.
+   NOTE: fetch GET only — sendBeacon POSTs and Abacus answers
+   308 -> 403, so beacon counts never land (verified live).
    ============================================================ */
 (function () {
   "use strict";
@@ -30,21 +37,49 @@
   var BASE = "https://abacus.jasoncameron.dev/hit/drelvox-site-7f3a9c/";
 
   function count(name) {
-    var url = BASE + name;
     try {
-      fetch(url, { method: "GET", mode: "no-cors", keepalive: true })
+      fetch(BASE + name, { method: "GET", mode: "no-cors", keepalive: true })
         .catch(function () {});
     } catch (e) { /* counting must never break the page */ }
   }
+  function clean(value, max) {
+    return String(value || "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+      .slice(0, max || 24);
+  }
 
   var page = location.pathname.split("/").pop() || "index.html";
-  if (page === "index.html") count("pageview-home");
-  else if (page === "pricing.html") count("pageview-pricing");
-  else if (page === "download.html") count("pageview-download");
+  var slug = clean(page.replace(/\.html$/, ""), 32) || "index";
+  if (slug === "index") count("pageview-home");
+  else count("pageview-" + slug);
+
+  try {
+    var utm = new URLSearchParams(location.search).get("utm_source");
+    if (utm && clean(utm)) count("utm-" + clean(utm));
+  } catch (e) { /* no UTM — fine */ }
+
+  try {
+    if (document.referrer) {
+      var refHost = new URL(document.referrer).hostname;
+      if (refHost && refHost !== location.hostname && clean(refHost, 32)) {
+        count("ref-" + clean(refHost, 32));
+      }
+    }
+  } catch (e) { /* no referrer — fine */ }
 
   document.addEventListener("click", function (ev) {
-    var el = ev.target && ev.target.closest
-      ? ev.target.closest("[data-buy-count]") : null;
-    if (el) count(el.getAttribute("data-buy-count"));
+    var el = ev.target && ev.target.closest ? ev.target : null;
+    if (!el) return;
+    var buy = el.closest("[data-buy-count]");
+    if (buy) count(buy.getAttribute("data-buy-count"));
+    var link = el.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (/releases\/download\/.*\.zip($|\?)/.test(href)) count("download-mac");
+    else if (/releases\/download\/.*\.apk($|\?)/.test(href)) {
+      count("download-android");
+    } else if (href.indexOf("mailto:drelvosupport@gmail.com") === 0) {
+      count("support-email-click");
+    }
   }, true);
 })();

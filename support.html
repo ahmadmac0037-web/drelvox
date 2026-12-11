@@ -67,8 +67,8 @@
   <section class="tight" style="padding-top:70px">
     <div class="wrap center reveal in">
       <p class="kicker">Support</p>
-      <h1>Real humans,<br><span class="grad-text">ready to help.</span></h1>
-      <p class="lead" style="margin-top:18px">Support is by email, from a real human — for every customer, free or paid. Write to us and we reply as soon as we can.</p>
+      <h1>A real human,<br><span class="grad-text">ready to help.</span></h1>
+      <p class="lead" style="margin-top:18px">Support is by email, from a real human — for every customer, free or paid. We aim to reply within one business day; payment and licence-key emails are checked first.</p>
     </div>
   </section>
 
@@ -79,7 +79,7 @@
         <div class="card reveal">
           <span class="tag">Email</span>
           <h3>✉️ Email us</h3>
-          <p>Write to <a href="mailto:drelvosupport@gmail.com"><b style="color:var(--text)">drelvosupport@gmail.com</b></a> — we read everything and reply as soon as we can. If your question is about a payment, include your order reference or transaction hash so we can find you quickly.</p>
+          <p>Write to <a href="mailto:drelvosupport@gmail.com"><b style="color:var(--text)">drelvosupport@gmail.com</b></a> — we read everything and aim to reply within one business day. If your question is about a payment, include your order reference or transaction hash so we can find you quickly.</p>
         </div>
         <div class="card reveal d1">
           <span class="tag violet">Answers first</span>
@@ -155,7 +155,25 @@
   </section>
 
   <!-- REFUNDS -->
+    <!-- LICENCE + CANCEL HELP -->
   <section class="tight">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="kicker">Licence &amp; billing help</p>
+        <h2>Lost key, new Mac, or cancelling?</h2>
+      </div>
+      <div class="grid g3" style="margin-top:36px">
+        <div class="card reveal"><h3>🔑 Lost your licence key?</h3><p>Your licence key was emailed to you at purchase — search your inbox (and spam) for the purchase email first. Still lost? Email <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a> <b>from the email address you bought with</b>, tell us the plan and roughly when you bought it, and we will re-send or re-issue your key after checking the purchase. Signing in to your Drelvox account does not by itself unlock Premium — the key, pasted in Drelvox Settings, does.</p></div>
+        <div class="card reveal"><h3>💻 Moving to a new Mac</h3><p>Install Drelvox on the new Mac and paste the same licence key in Settings. Lifetime covers up to 3 Macs. If you are replacing a Mac and hit the limit, deactivate Drelvox on the old Mac first (Settings → Licence → Deactivate), then activate on the new one. No old Mac any more? Email support from your purchase email and we will free the slot. Your memory database lives on your old Mac — copy or export it before wiping that machine; it is not stored on our servers.</p></div>
+        <div class="card reveal"><h3>✋ Cancel a card Cloud plan</h3><p>Card subscriptions are managed by Freemius, our merchant of record. Sign in at <a href="https://users.freemius.com" target="_blank" rel="noopener">users.freemius.com</a> with the email you bought with, open <b>Licenses</b> (or <b>Renewals &amp; Billing</b>), select your Drelvox plan and choose <b>Cancel Auto-Renew</b>. Cloud stays active to the end of the month you paid for. Cannot get in? Email <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a> from your purchase email and we will cancel it for you. Deleting the app does not cancel a subscription.</p></div>
+        <div class="card reveal"><h3>🍎 macOS blocks the first launch?</h3><p>Drelvox is not yet notarised by Apple. Right-click (or Control-click) Drelvox in Applications → <b>Open</b> → <b>Open</b>. If macOS still refuses, open <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>. If your Mac offers Apple's free Command Line Tools, accept the install — Drelvox uses the Mac's built-in Python. Drelvox needs macOS 13 or later.</p></div>
+        <div class="card reveal"><h3>₿ Crypto payment rules, plainly</h3><p>Send the exact USDT amount on <b>BNB Smart Chain (BEP20) only</b> — other networks cannot be recovered. One transaction hash activates one licence, once. If you underpay, email us: you can top up the difference within 7 days, or ask for a refund of what arrived minus the network fee. Overpaid? Email us and we will refund the difference minus the network fee, or credit it. A crypto Cloud month runs about 31 days from when your key is issued and never auto-renews — pay again and email the new hash to renew.</p></div>
+        <div class="card reveal"><h3>↩️ Asking for a refund</h3><p>Lifetime is a final sale and a started Cloud month is not refundable — but if we cannot give you working access, you get a full refund, and duplicate payments are always returned. Email <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a> from your purchase email with your order reference or transaction hash. Card refunds are processed through Freemius back to your card; crypto refunds go back to the sending wallet. Nothing here limits any statutory consumer rights you have where you live.</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="tight">
     <div class="wrap" style="max-width:860px">
       <div class="center reveal">
         <p class="kicker">Refunds, in plain words</p>
@@ -163,7 +181,7 @@
       </div>
       <div class="grid" style="margin-top:36px">
         <div class="card reveal"><h3>Refunds</h3><p>Lifetime is delivered on payment confirmation and is a final sale. A Cloud month that has started is not refundable — but if we cannot give you working access, you get a full refund, and duplicate payments are always returned.</p></div>
-        <div class="card reveal"><h3>Renewals</h3><p>Card plans renew monthly until you cancel; cancel anytime and Cloud stays active to the end of the paid month. Crypto payments cover one month at a time and never auto-renew — no surprises.</p></div>
+        <div class="card reveal"><h3>Renewals</h3><p>Card plans renew monthly until you cancel; cancel anytime and Cloud stays active to the end of the paid month. Crypto payments cover one month at a time and never auto-renew — no surprises. A crypto Cloud key expires about a month after it is issued; to renew, pay again and email the new transaction hash.</p></div>
       </div>
       <div class="reveal" style="margin-top:36px">
         <div class="faq-item">
@@ -233,5 +251,6 @@
 
 <script src="auth-config.js"></script>
 <script src="main.js"></script>
+<script src="counting.js" defer></script>
 </body>
 </html>

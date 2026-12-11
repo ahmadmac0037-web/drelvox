@@ -31,13 +31,13 @@
       name: "Cloud Basic",
       price: "$10/month",
       usdt: "10",
-      checkout: "https://checkout.freemius.com/app/48529/plan/85783/"
+      checkout: "https://checkout.freemius.com/app/48529/plan/85783/licenses/3/"
     },
     "cloud-power": {
       name: "Cloud Power",
       price: "$30/month",
       usdt: "30",
-      checkout: "https://checkout.freemius.com/app/48529/plan/85784/"
+      checkout: "https://checkout.freemius.com/app/48529/plan/85784/licenses/3/"
     }
   };
   var CRYPTO_ADDRESS = "0x88C8e1A45A99cC13ea8C624175d8c2d027aba8BA";
@@ -111,7 +111,7 @@
         "</a>" +
         '<button class="dx-method" type="button" data-dx-method="crypto">' +
           "<b>Crypto — USDT</b>" +
-          "<span>Pay " + plan.usdt + " USDT on BNB Smart Chain (BEP20). Licence key emailed after confirmation.</span>" +
+          "<span>Pay exactly " + plan.usdt + " USDT on BNB Smart Chain (BEP20) only. Licence key emailed after confirmation — usually within one business day.</span>" +
         "</button>" +
         '<div class="dx-crypto" hidden>' +
           "<p>Send exactly <b>" + plan.usdt + " USDT</b> to this address:</p>" +
@@ -120,7 +120,7 @@
           '<p class="dx-warn" style="margin-top:10px">BNB Smart Chain (BEP20) network only — sending on any other network will lose the payment.</p>' +
           "<p>After paying, email your transaction hash and plan to " +
           '<a class="dx-mail" href="' + mailto + '">' + SUPPORT_EMAIL + "</a>" +
-          " and your licence key will be emailed to you once the payment is confirmed.</p>" +
+          " and your licence key will be emailed to you once the payment is confirmed. One transaction hash activates one licence, once. Underpaid? Email us — top up within 7 days or ask for a refund minus the network fee. Crypto Cloud covers about 31 days from key issue and never auto-renews.</p>" +
         "</div>" +
         '<div class="dx-method dx-soon" aria-disabled="true">' +
           "<b>JazzCash / EasyPaisa" + '<span class="dx-badge">Coming soon</span></b>' +
@@ -131,6 +131,8 @@
     document.body.style.overflow = "hidden";
 
     overlay.querySelector(".dx-close").addEventListener("click", close);
+    var mailLink = overlay.querySelector(".dx-mail");
+    if (mailLink) mailLink.addEventListener("click", function () { countMethod("buy-method-crypto-email"); });
     overlay.querySelector('[data-dx-method="card"]')
       .addEventListener("click", function () { countMethod("buy-method-card"); });
     var cryptoBtn = overlay.querySelector('[data-dx-method="crypto"]');

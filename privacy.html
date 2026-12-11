@@ -79,7 +79,7 @@
       <p>Everything Drelvox remembers about you — your name, your people, your plans, your conversation history — is stored in a database <b>on your own Mac</b>. That database is not synced to our servers, is never sold, and is not used by us to train AI models. You can see everything Drelvox knows, correct it, or erase it at any time inside the app. One honest exception, explained next: to generate a reply, the message you send, the recent conversation and the memory facts Drelvox uses as context are sent to the AI that answers.</p>
 
       <h3>Your account</h3>
-      <p>If you create a Drelvox account, our backend stores only what sign-in and purchases need: your email address, your name, a phone number if you choose to give one, and a record of what you own (Lifetime or a Cloud plan) so that signing in on any of your Macs restores everything. If you sign in with Google, Google shares your name and email address with us — nothing more. Account passwords are stored only as secure hashes; we cannot see your password.</p>
+      <p>If you create a Drelvox account, our backend stores only what sign-in needs: your email address, your name, and a phone number only if you choose to give one. Purchases unlock with the licence key emailed to you, not by signing in, so keep that key email safe. If you sign in with Google, Google shares your name and email address with us — nothing more. Account passwords are stored only as secure hashes; we cannot see your password.</p>
 
       <h3>Drelvox Cloud (including free replies) vs your own API key</h3>
       <p>On Drelvox Cloud — a paid Cloud plan, Lifetime's free Cloud month, and the free daily messages — your message, the recent conversation and the memory facts Drelvox uses as context are sent through Drelvox Cloud to our AI provider so a reply can be generated. That is how Cloud works; without it there is no reply. Cloud usage is counted against your plan's limits. If you use your own API key instead, the same message, conversation and memory context go from your Mac <b>directly to your provider</b> under their privacy policy, and nothing passes through us. Either way, the memory database itself stays on your Mac.</p>
@@ -91,16 +91,25 @@
       <p>The camera is <b>off by default</b> and only turns on if you switch it on, with a visible indicator whenever it is in use. Face matching runs on your Mac; the camera is never streamed or recorded to our servers.</p>
 
       <h3>Payments</h3>
-      <p>Card payments are processed by our payment provider — your card number never reaches us. If you pay by crypto, we keep the record of the payment (transaction hash and the email you send it from) so we can activate and support your purchase.</p>
+      <p>Card payments are processed by Freemius, Inc., our merchant of record — your card number never reaches us. If you pay by crypto, we keep the record of the payment (transaction hash and the email you send it from) so we can activate and support your purchase.</p>
 
       <h3>This website</h3>
-      <p>This website carries no advertising trackers and sets no cookies. We do count page views and buy-button clicks <b>anonymously</b> — a counter name only (for example "pricing page viewed"), with no cookies, no fingerprinting and nothing about you sent or stored; Do Not Track is honoured. If you sign in here, your session is kept only in your own browser's local storage so the account page can show what you own.</p>
+      <p>This website carries no advertising trackers and sets no cookies. We count page views, download clicks, buy-button clicks and campaign tags (for example a <i>utm_source</i> in a launch link) using the free Abacus counter service. We send only a counter name (for example "pricing page viewed") — no cookies, no fingerprinting, no name or email — but like any web request, Abacus necessarily receives your IP address and browser user-agent when the counter loads. Do Not Track is honoured: with it on, no counter request is made. If you sign in here, your session is kept only in your own browser's local storage.</p>
+
+      <h3>Who processes data for us</h3>
+      <p>Only the services the product needs: <b>Supabase</b> (account sign-in and Cloud usage counting), <b>Google (Gemini)</b> (generating Drelvox Cloud replies from the message and context described above), <b>Microsoft</b> (Edge neural voices, when that voice engine is in use), <b>ElevenLabs</b> (only if you add your own ElevenLabs key), <b>Freemius, Inc.</b> (card payments as merchant of record), <b>GitHub</b> (website hosting and downloads), and <b>Abacus</b> (the anonymous counters described above). Each processes data under its own privacy policy. There are no advertising trackers, and no affiliate or sponsored picks in Drelvox today; if that ever changes, paid picks will be labelled and this page updated first.</p>
+
+      <h3>How long we keep things</h3>
+      <p>Account data is kept while your account exists. Purchase and crypto-payment records are kept for support, tax and accounting for up to seven years. Cloud usage counts are kept to enforce plan limits and prevent abuse. Support emails are kept so we can follow up on your case.</p>
+
+      <h3>Your rights</h3>
+      <p>Wherever you live, you can ask us by email to access, correct, export or delete the personal data we hold about you, and we will respond within 30 days. Deleting purchase records may end our ability to re-issue a lost licence key, and some records may need to be kept where tax or accounting law requires it — we will tell you plainly if so.</p>
 
       <h3>What we never do</h3>
       <p>We never sell personal data. We never read the memory database stored on your Mac — Cloud receives only the message, recent conversation and memory context needed to answer, as described above. We never share your information with advertisers. If the law ever requires us to disclose account information, we will disclose only what is legally required.</p>
 
       <h3>Deleting your data</h3>
-      <p>You can erase Drelvox's memory at any time inside the app. To delete your account and its purchase records entirely, contact us through the Support page and we will remove them.</p>
+      <p>You can erase Drelvox's memory at any time inside the app. To delete your account, contact us through the Support page and we will remove it; purchase records are handled as described under “How long we keep things” and “Your rights” above.</p>
 
       <h3>Children</h3>
       <p>Drelvox is designed for adults and is not directed at children.</p>
@@ -153,5 +162,6 @@
 
 <script src="auth-config.js"></script>
 <script src="main.js"></script>
+<script src="counting.js" defer></script>
 </body>
 </html>

@@ -1,17 +1,17 @@
 {
-  "version": "1.1.5",
-  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v1.1.5/Drelvo.zip",
-  "sha256": "0dd7a7a88b7e5a9583457728c63223575368c380b19d12ffaabbc063cd834864",
-  "size_bytes": 6278474,
-  "notes": "Fixes: manual/crypto licence keys now activate and verify with Drelvox Cloud; each being speaks in its own voice; phone pairing works end to end with the code shown in Settings; memory facts can be edited; picking a being syncs the desktop companion.",
-  "published": "2026-12-11T12:22:21Z",
+  "version": "2.0",
+  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v2.0/Drelvo.zip",
+  "sha256": "62b9fb9b2931fa619ac080a1d3507c2b5351a0ac677482288e3fa542e008429c",
+  "size_bytes": 6275089,
+  "notes": "Big fix release: voices fixed per being and language, reminders and desktop companion work, phone pairing from Settings, licence and Cloud protections, honest feature copy.",
+  "published": "2026-12-11T13:10:22Z",
   "mobile": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "platform": "android",
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.2/Drelvox-Android-0.1.2.apk",
-    "sha256": "c0ffd743a4e0965d7ab0aed70596417b0402927607ee8bc0bb3ccd5454569ad7",
-    "size_bytes": 4852184,
-    "notes": "Drelvox Mobile 0.1.2 \u2014 the free Android app. Pairs with Drelvox on your Mac over your own Wi-Fi: the same beings, voice conversations, memory, connectors, plugins and settings, under the same account.",
+    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.3/Drelvox-Android-0.1.3.apk",
+    "sha256": "99803c3d55ee39e0744c4762afc03100f711acb4b260eebb103bce9f74a0cab2",
+    "size_bytes": 4856280,
+    "notes": "Drelvox Mobile 0.1.3 \u2014 pairing security and reliability fixes.",
     "published": "2026-12-11"
   }
 }

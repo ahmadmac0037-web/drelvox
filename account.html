@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your account — Drelvox</title>
-<meta name="description" content="Sign in to your Drelvox account with Google or your email. Your Lifetime and Cloud plans live here — sign in on any of your Macs and everything you own is simply there.">
+<meta name="description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
 <link rel="canonical" href="https://ahmadmac0037-web.github.io/drelvox/account.html">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drelvox">
 <meta property="og:title" content="Your account — Drelvox">
-<meta property="og:description" content="Sign in to your Drelvox account with Google or your email. Your Lifetime and Cloud plans live here — sign in on any of your Macs and everything you own is simply there.">
+<meta property="og:description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
 <meta property="og:url" content="https://ahmadmac0037-web.github.io/drelvox/account.html">
 <meta property="og:image" content="https://ahmadmac0037-web.github.io/drelvox/assets/og-share.png">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your account — Drelvox">
-<meta name="twitter:description" content="Sign in to your Drelvox account with Google or your email. Your Lifetime and Cloud plans live here — sign in on any of your Macs and everything you own is simply there.">
+<meta name="twitter:description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
 <meta name="twitter:image" content="https://ahmadmac0037-web.github.io/drelvox/assets/og-share.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Your account — Drelvox",
-  "description": "Sign in to your Drelvox account with Google or your email. Your Lifetime and Cloud plans live here — sign in on any of your Macs and everything you own is simply there.",
+  "description": "Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.",
   "url": "https://ahmadmac0037-web.github.io/drelvox/account.html",
   "isPartOf": {
     "@type": "WebSite",
@@ -67,8 +67,8 @@
   <section class="tight" style="padding-top:70px">
     <div class="wrap center reveal in">
       <p class="kicker">Your account</p>
-      <h1>One account.<br><span class="grad-text">Every Mac you own.</span></h1>
-      <p class="lead" style="max-width:640px;margin:18px auto 0">Sign in with Google, or use your email. Your Lifetime and Cloud plans live on this account — sign in on any of your Macs and everything you own is simply there.</p>
+      <h1>One account.<br><span class="grad-text">Your licence key unlocks.</span></h1>
+      <p class="lead" style="max-width:640px;margin:18px auto 0">Sign in with Google, or use your email. This account holds your sign-in. A purchase unlocks with the licence key emailed to you — paste that key in Drelvox Settings on each Mac you use. Keep the key email safe; it is your proof of purchase.</p>
     </div>
   </section>
 
@@ -79,7 +79,7 @@
         <!-- ======== sign in ======== -->
         <div class="account-panel" id="panel-signin">
           <h2>Welcome back</h2>
-          <p class="sub">Sign in to see what your account owns.</p>
+          <p class="sub">Sign in to see your account. Signing in alone does not unlock Premium — your emailed licence key does that, in Drelvox Settings.</p>
           <button type="button" class="btn primary account-google" id="google-btn">Continue with Google</button>
           <div class="account-divider"><span>or use your email</span></div>
           <form id="signin-form" novalidate>
@@ -103,7 +103,7 @@
         <!-- ======== create account ======== -->
         <div class="account-panel" id="panel-signup" hidden>
           <h2>Create your account</h2>
-          <p class="sub">A minute from now, everything you buy has a home.</p>
+          <p class="sub">A minute from now, you will have a Drelvox sign-in. Purchases still unlock with the licence key emailed to you.</p>
           <form id="signup-form" novalidate>
             <div class="field">
               <label for="su-name">Your name</label>
@@ -170,13 +170,13 @@
         <div class="account-panel" id="panel-account" hidden>
           <h2>Your account</h2>
           <p class="sub" id="account-email">Signed in</p>
-          <p class="account-owns-title">What your account owns:</p>
+          <p class="account-owns-title">Purchases linked to this account:</p>
           <ul class="account-owns" id="account-owns"></ul>
           <button type="button" class="btn ghost account-submit" id="signout-btn">Sign out</button>
         </div>
 
       </div>
-      <p class="account-note">Your Drelvox memory database lives on your Mac — this account only holds who you are and what you own. Cloud replies send your message and the memory facts used as context to our AI provider; see the <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="account-note">Your Drelvox memory database lives on your Mac — this account holds who you are. Your licence key — emailed at purchase — is what unlocks Premium on a Mac; keep it safe. Cloud replies send your message and the memory facts used as context to our AI provider; see the <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
   </section>
 </main>
@@ -223,5 +223,6 @@
 <script src="auth-config.js"></script>
 <script src="main.js"></script>
 <script src="account.js"></script>
+<script src="counting.js" defer></script>
 </body>
 </html>
