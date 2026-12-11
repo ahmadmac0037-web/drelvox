@@ -31,13 +31,13 @@
       name: "Cloud Basic",
       price: "$10/month",
       usdt: "10",
-      checkout: "https://checkout.freemius.com/app/48529/plan/85783/licenses/3/"
+      checkout: "https://checkout.freemius.com/app/48529/plan/85783/licenses/1/"
     },
     "cloud-power": {
       name: "Cloud Power",
       price: "$30/month",
       usdt: "30",
-      checkout: "https://checkout.freemius.com/app/48529/plan/85784/licenses/3/"
+      checkout: "https://checkout.freemius.com/app/48529/plan/85784/licenses/1/"
     }
   };
   var CRYPTO_ADDRESS = "0x88C8e1A45A99cC13ea8C624175d8c2d027aba8BA";
