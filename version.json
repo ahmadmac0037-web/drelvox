@@ -6,12 +6,12 @@
   "notes": "Update gate: when a new version is out, Drelvox now asks you to update first, then starts by itself. Cloud also asks old versions to update. Plus small fixes.",
   "published": "2026-12-12T08:01:59Z",
   "mobile": {
-    "version": "0.1.3",
+    "version": "1.0.0",
     "platform": "android",
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v0.1.3/Drelvox-Android-0.1.3.apk",
-    "sha256": "99803c3d55ee39e0744c4762afc03100f711acb4b260eebb103bce9f74a0cab2",
-    "size_bytes": 4856280,
-    "notes": "Drelvox Mobile 0.1.3 \u2014 pairing security and reliability fixes.",
-    "published": "2026-12-11"
+    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v1.0.0/Drelvox-Android-1.0.0.apk",
+    "sha256": "36f5db0d43bbe217b83093d18756cb014c80ecbb9c982cda1fbc38a31db46d8d",
+    "size_bytes": 4884952,
+    "notes": "Drelvox for Android 1.0.0 \u2014 full standalone app: beings, voice, memory, connectors incl. Muse, video/audio generation. Mac pairing optional.",
+    "published": "2026-12-13"
   }
 }
