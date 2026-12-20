@@ -1,17 +1,18 @@
 {
-  "version": "2.0.1",
-  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v2.0.1/Drelvo.zip",
-  "sha256": "a878553597ab634d63ebb97059ce9b8a3c1e4c42a92757f76b431c4a3c24383b",
-  "size_bytes": 6276415,
-  "notes": "Update gate: when a new version is out, Drelvox now asks you to update first, then starts by itself. Cloud also asks old versions to update. Plus small fixes.",
-  "published": "2026-12-12T08:01:59Z",
+  "version": "2.1.5",
+  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v2.1.5/Drelvo.zip",
+  "sha256": "35b9f3d0f2512db11ffab3f67b41d12644c53d72bd065e3def3ba191a89d43ed",
+  "size_bytes": 6591383,
+  "notes": "Roman Urdu/English/Urdu/Hindi reply-language matching, Play/Stop voice + voice speed, chat Retry, history restore on reopen.",
+  "published": "2026-12-19T17:47:29Z",
   "mobile": {
-    "version": "1.0.0",
+    "version": "1.0.23",
     "platform": "android",
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v1.0.0/Drelvox-Android-1.0.0.apk",
-    "sha256": "36f5db0d43bbe217b83093d18756cb014c80ecbb9c982cda1fbc38a31db46d8d",
-    "size_bytes": 4884952,
-    "notes": "Drelvox for Android 1.0.0 \u2014 full standalone app: beings, voice, memory, connectors incl. Muse, video/audio generation. Mac pairing optional.",
-    "published": "2026-12-13"
-  }
+    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v1.0.23/Drelvox-Android-1.0.23.apk",
+    "sha256": "62ed7577520efa56f87c5c65ccbb63848a2c30d0142448e0ac0036e584bf0dd9",
+    "size_bytes": 5070321,
+    "notes": "Drelvox for Android 1.0.23 \u2014 Roman Urdu/English/Urdu/Hindi reply-language matching, Play/Stop voice + voice speed, chat Retry.",
+    "published": "2026-12-19"
+  },
+  "signature": "d76e3128cd33431a2e7bc05033692143afdb9509e6d8ffa59098fe43bc666bec742d2daa22e05d3eb43b0d8609d3af829c497921cc9212836865b7f6a2156204"
 }

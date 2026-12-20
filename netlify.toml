@@ -1,0 +1,209 @@
+# ============================================================
+# DRELVOX — Netlify hosting package (prepared 2026-12-19).
+# LOCAL PREP ONLY: nothing is deployed until Ahmad approves
+# and creates/imports the site himself (see
+# ../NETLIFY-MIGRATION-CHECKLIST-2026-12-19.md).
+#
+# This folder (website/) IS the root of the GitHub repo
+# ahmadmac0037-web/drelvox, so on Netlify: base directory =
+# (repo root), publish directory = ".", no build command.
+# The site is plain multi-page static HTML — there is NO
+# SPA/client routing, so there is deliberately NO
+# "/* -> /index.html 200" fallback: unknown paths must
+# return the real 404.html with a 404 status.
+#
+# _redirects and _headers in this folder mirror the rules
+# below for manual drag-and-drop deploys; keep them in sync
+# (tools/check_netlify_package.py verifies the key rules).
+# ============================================================
+
+[build]
+  publish = "."
+  # No build command: files are served exactly as committed.
+
+# ------------------------------------------------------------
+# Redirects — old /drelvo (pre-rename shim) and /drelvox
+# (GitHub Pages subpath) addresses keep working on the new
+# root-hosted site. Order matters: first match wins, and
+# existing static files shadow redirects unless forced.
+# ------------------------------------------------------------
+
+# Browser web app workspace: /app serves app.html (200 rewrite,
+# URL stays /app). Local equivalent: tools/serve_website.py.
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/app/"
+  to = "/app.html"
+  status = 200
+
+# version.json: serve the live manifest at the old paths too
+# (200 rewrite, not a redirect, so any fetcher sees the same
+# bytes as /version.json — the old shim behaved this way).
+[[redirects]]
+  from = "/drelvo/version.json"
+  to = "/version.json"
+  status = 200
+
+[[redirects]]
+  from = "/drelvox/version.json"
+  to = "/version.json"
+  status = 200
+
+# Renamed pages (old drelvo names -> current drelvox names),
+# bare and under both old prefixes.
+[[redirects]]
+  from = "/what-is-drelvo.html"
+  to = "/what-is-drelvox.html"
+  status = 301
+
+[[redirects]]
+  from = "/why-drelvo-lives-on-your-mac.html"
+  to = "/why-drelvox-lives-on-your-mac.html"
+  status = 301
+
+[[redirects]]
+  from = "/connectors-in-drelvo.html"
+  to = "/connectors-in-drelvox.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvo/what-is-drelvo.html"
+  to = "/what-is-drelvox.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvo/why-drelvo-lives-on-your-mac.html"
+  to = "/why-drelvox-lives-on-your-mac.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvo/connectors-in-drelvo.html"
+  to = "/connectors-in-drelvox.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvox/what-is-drelvo.html"
+  to = "/what-is-drelvox.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvox/why-drelvo-lives-on-your-mac.html"
+  to = "/why-drelvox-lives-on-your-mac.html"
+  status = 301
+
+[[redirects]]
+  from = "/drelvox/connectors-in-drelvo.html"
+  to = "/connectors-in-drelvox.html"
+  status = 301
+
+# Old prefixes -> site root (query string is preserved by
+# Netlify automatically).
+[[redirects]]
+  from = "/drelvo"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/drelvo/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/drelvox"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/drelvox/*"
+  to = "/:splat"
+  status = 301
+
+# ------------------------------------------------------------
+# Headers — security on everything, cache tuned per type.
+# CSP notes: app.html research mode fetches Wikipedia +
+# DuckDuckGo instant answers; microphone=(self) lets the web
+# app use browser voice input. Pages use inline <script>/<style> and inline
+# style attributes, admin.html loads supabase-js from
+# jsDelivr, account/admin talk to the Supabase project,
+# counting/checkout ping the Abacus counter. Buy buttons
+# are plain links to Freemius (form-action kept for safety).
+# Cutover 2026-12-20: canonical/OG/favicon/share URLs now
+# point at https://drelvox.netlify.app/ so img-src needs no
+# external host ('self' covers the absolute Netlify URLs).
+# ------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://mbrureyzghbyjjdtrmph.supabase.co wss://mbrureyzghbyjjdtrmph.supabase.co https://abacus.jasoncameron.dev https://en.wikipedia.org https://ur.wikipedia.org https://api.duckduckgo.com; form-action 'self' https://checkout.freemius.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+
+# HTML: always revalidate so copy/price fixes land instantly.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Unhashed JS/CSS: short cache, revalidate after.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Images/media: a day (filenames are not content-hashed;
+# og-share-v2.png shows the rename-to-bust pattern).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+# Update manifest: never stale, readable cross-origin
+# (public file; the app updater may fetch it from anywhere).
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Owner/sign-in pages: noindex at the header level too
+# (both already carry the meta tag).
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/account.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/app.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+    Cache-Control = "public, max-age=0, must-revalidate"

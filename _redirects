@@ -1,0 +1,20 @@
+# DRELVOX Netlify redirects — mirror of netlify.toml [[redirects]]
+# (for manual drag-and-drop deploys). Keep both in sync;
+# tools/check_netlify_package.py verifies the key rules.
+/app /app.html 200
+/app/ /app.html 200
+/drelvo/version.json /version.json 200
+/drelvox/version.json /version.json 200
+/what-is-drelvo.html /what-is-drelvox.html 301
+/why-drelvo-lives-on-your-mac.html /why-drelvox-lives-on-your-mac.html 301
+/connectors-in-drelvo.html /connectors-in-drelvox.html 301
+/drelvo/what-is-drelvo.html /what-is-drelvox.html 301
+/drelvo/why-drelvo-lives-on-your-mac.html /why-drelvox-lives-on-your-mac.html 301
+/drelvo/connectors-in-drelvo.html /connectors-in-drelvox.html 301
+/drelvox/what-is-drelvo.html /what-is-drelvox.html 301
+/drelvox/why-drelvo-lives-on-your-mac.html /why-drelvox-lives-on-your-mac.html 301
+/drelvox/connectors-in-drelvo.html /connectors-in-drelvox.html 301
+/drelvo / 301
+/drelvo/* /:splat 301
+/drelvox / 301
+/drelvox/* /:splat 301

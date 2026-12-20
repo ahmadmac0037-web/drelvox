@@ -31,7 +31,13 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (location.hostname !== "ahmadmac0037-web.github.io") return;
+  // Live hosts only: current GitHub Pages host + the Netlify
+  // production host after migration (2026-12-19 prep). Deploy
+  // previews (<hash>--<site>.netlify.app) and local previews
+  // never count, so numbers are never inflated by testing.
+  var LIVE_HOST = /^(ahmadmac0037-web\.github\.io|[a-z0-9-]+\.netlify\.app)$/;
+  if (!LIVE_HOST.test(location.hostname) ||
+      location.hostname.indexOf("--") !== -1) return;
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
 
   var BASE = "https://abacus.jasoncameron.dev/hit/drelvox-site-7f3a9c/";

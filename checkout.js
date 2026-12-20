@@ -44,7 +44,12 @@
   var SUPPORT_EMAIL = "drelvosupport@gmail.com";
 
   function countMethod(name) {
-    if (location.hostname !== "ahmadmac0037-web.github.io") return;
+    // Live hosts only (GitHub Pages today, Netlify production
+    // after migration; previews/local never count) — same
+    // allowlist as counting.js.
+    var LIVE_HOST = /^(ahmadmac0037-web\.github\.io|[a-z0-9-]+\.netlify\.app)$/;
+    if (!LIVE_HOST.test(location.hostname) ||
+        location.hostname.indexOf("--") !== -1) return;
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
     try {
       fetch("https://abacus.jasoncameron.dev/hit/drelvox-site-7f3a9c/" + name,
@@ -147,16 +152,20 @@
         copyBtn.textContent = "Copied";
         setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(CRYPTO_ADDRESS).then(done, function () {});
-      } else {
+      function fallbackCopy() {
         var ta = document.createElement("textarea");
         ta.value = CRYPTO_ADDRESS;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
+        try {
+          if (document.execCommand("copy")) done();
+          else window.prompt("Copy this address:", CRYPTO_ADDRESS);
+        } catch (e) { window.prompt("Copy this address:", CRYPTO_ADDRESS); }
         document.body.removeChild(ta);
       }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CRYPTO_ADDRESS).then(done, fallbackCopy);
+      } else { fallbackCopy(); }
     });
     overlay.querySelector(".dx-close").focus();
   }

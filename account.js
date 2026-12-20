@@ -100,6 +100,13 @@
     el.textContent = text || "";
     el.classList.toggle("ok", !!ok);
   }
+  function setBusy(formId, busy) {
+    var form = $(formId);
+    if (!form) return;
+    form.querySelectorAll("button").forEach(function (b) {
+      b.disabled = !!busy;
+    });
+  }
   function validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
@@ -216,11 +223,12 @@
     var password = $("si-password").value;
     if (!validEmail(email)) { setMsg("signin-msg", "Enter a valid email address."); return; }
     if (!password) { setMsg("signin-msg", "Enter your password."); return; }
-    setMsg("signin-msg", "Signing you in…", true);
+    setMsg("signin-msg", "Signing you in…", true); setBusy("signin-form", true);
     api("/auth/v1/token?grant_type=password", {
       method: "POST",
       body: { email: email, password: password }
     }).then(function (res) {
+      setBusy("signin-form", false);
       if (res.status === 200 && res.data.access_token) {
         enterSignedIn(sessionFromTokenResponse(res.data));
       } else {
@@ -228,6 +236,7 @@
           errorText(res.data, "Sign-in failed. Check your email and password."));
       }
     }).catch(function () {
+      setBusy("signin-form", false);
       setMsg("signin-msg", "Could not reach the account service — check your connection.");
     });
   }
@@ -244,11 +253,12 @@
       setMsg("signup-msg", "Choose a password of at least 6 characters.");
       return;
     }
-    setMsg("signup-msg", "Creating your account…", true);
+    setMsg("signup-msg", "Creating your account…", true); setBusy("signup-form", true);
     api("/auth/v1/signup", {
       method: "POST",
       body: { email: email, password: password, data: { name: name, phone: phone } }
     }).then(function (res) {
+      setBusy("signup-form", false);
       if (res.status === 200 && res.data.access_token) {
         enterSignedIn(sessionFromTokenResponse(res.data));
       } else if ((res.status === 200 || res.status === 201) && res.data.id) {
@@ -263,6 +273,7 @@
           errorText(res.data, "Sign-up failed. Please try again."));
       }
     }).catch(function () {
+      setBusy("signup-form", false);
       setMsg("signup-msg", "Could not reach the account service — check your connection.");
     });
   }
@@ -271,15 +282,17 @@
     e.preventDefault();
     var email = $("rs-email").value.trim();
     if (!validEmail(email)) { setMsg("reset-msg", "Enter a valid email address."); return; }
-    setMsg("reset-msg", "Sending…", true);
+    setMsg("reset-msg", "Sending…", true); setBusy("reset-form", true);
     api("/auth/v1/recover?redirect_to=" + encodeURIComponent(accountPageUrl()), {
       method: "POST",
       body: { email: email }
     }).then(function () {
+      setBusy("reset-form", false);
       // Whatever the backend answered, the words stay the same:
       // this form never reveals whether an account exists.
       setMsg("reset-msg", NEUTRAL_RESET, true);
     }).catch(function () {
+      setBusy("reset-form", false);
       setMsg("reset-msg", "Could not reach the account service — check your connection.");
     });
   }
@@ -301,12 +314,13 @@
       setMsg("newpass-msg", "This reset link has expired — request a new one.");
       return;
     }
-    setMsg("newpass-msg", "Saving your new password…", true);
+    setMsg("newpass-msg", "Saving your new password…", true); setBusy("newpass-form", true);
     api("/auth/v1/user", {
       method: "PUT",
       token: pendingRecovery.access_token,
       body: { password: password }
     }).then(function (res) {
+      setBusy("newpass-form", false);
       if (res.status === 200) {
         pendingRecovery = null;
         showPanel("signin");
@@ -317,6 +331,7 @@
           errorText(res.data, "That didn't work — the reset link may have expired. Request a new one."));
       }
     }).catch(function () {
+      setBusy("newpass-form", false);
       setMsg("newpass-msg", "Could not reach the account service — check your connection.");
     });
   }

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Drelvox Web App — Chat in your browser</title>
+<meta name="description" content="Use Drelvox in your browser: chat with Drelvox Cloud, voice input where your browser supports it, research mode with real citations, Urdu, Roman Urdu and English.">
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+</head>
+<body>
+<div class="shell">
+  <!-- ================= sidebar ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Conversations">
+    <div class="side-head">
+      <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="28" height="28">DREL<em>VOX</em></a>
+      <button type="button" class="icon-btn only-mobile" id="close-sidebar" aria-label="Close conversations">✕</button>
+    </div>
+    <button type="button" class="btn-primary" id="new-chat">+ New conversation</button>
+    <label class="search-box">
+      <span class="sr-only">Search conversations</span>
+      <input type="search" id="search" placeholder="Search conversations…" autocomplete="off">
+    </label>
+    <nav class="conv-list" id="conv-list" aria-label="Conversation history"></nav>
+    <p class="side-note" id="history-note">History is saved only in this browser (localStorage). It is not uploaded.</p>
+    <div class="side-foot">
+      <a href="account.html" id="account-link">Sign in</a>
+      <a href="admin.html" title="Owner admin — sign-in protected">Admin</a>
+      <a href="index.html">Website</a>
+      <button type="button" class="linklike" id="open-settings">Settings</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ================= main ================= -->
+  <main class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn only-mobile" id="open-sidebar" aria-label="Open conversations">☰</button>
+      <div class="title-wrap">
+        <h1 id="conv-title">Drelvox</h1>
+        <p class="status" id="model-status" role="status">Drelvox Cloud · checking connection…</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="chip" id="export-btn" title="Download this conversation as Markdown">Export</button>
+        <button type="button" class="chip" id="copy-all-btn" title="Copy this conversation">Copy</button>
+      </div>
+    </header>
+
+    <section class="messages" id="messages" aria-live="polite" aria-label="Messages"></section>
+
+    <div class="composer-wrap">
+      <div class="composer-tools">
+        <label class="toggle" title="Fetch real sources from Wikipedia / DuckDuckGo and cite them">
+          <input type="checkbox" id="research-toggle"> Research mode
+        </label>
+        <span class="hint" id="voice-hint"></span>
+      </div>
+      <form class="composer" id="composer">
+        <button type="button" class="icon-btn mic" id="mic-btn" aria-label="Voice input" title="Voice input">🎙️</button>
+        <label class="sr-only" for="input">Message Drelvox</label>
+        <textarea id="input" rows="1" placeholder="Message Drelvox…  (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button type="button" class="chip danger" id="stop-btn" hidden>Stop</button>
+        <button type="submit" class="btn-primary send" id="send-btn">Send</button>
+      </form>
+      <p class="fineprint" id="fineprint">Free plan: 30 messages a day on Drelvox Cloud. Replies come from the real Drelvox Cloud endpoint — if it cannot answer, you will see the real error, never a made-up reply.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ================= settings ================= -->
+<div class="modal" id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="icon-btn" id="close-settings" aria-label="Close settings">✕</button>
+    </div>
+
+    <label class="field">Reply language
+      <select id="set-language">
+        <option value="en">English</option>
+        <option value="roman">Roman Urdu (Pakistani)</option>
+        <option value="ur">اردو (Urdu script, RTL)</option>
+      </select>
+    </label>
+
+    <label class="toggle block"><input type="checkbox" id="set-voice-out"> Read replies aloud (browser voice)</label>
+    <label class="field">Voice speed
+      <input type="range" id="set-voice-rate" min="0.6" max="1.6" step="0.1" value="1">
+      <span id="voice-rate-label">1.0×</span>
+    </label>
+    <label class="field">Browser voice
+      <select id="set-voice"></select>
+    </label>
+    <p class="note" id="voice-note">Checking the voices installed in this browser…</p>
+
+    <hr>
+    <h3>Licence key (optional)</h3>
+    <p class="note">Signed-in account purchases and a manual <code>DRELVO-</code> key work here. Freemius keys activate in the Mac/Android app; signing in above also carries your Cloud plan when it is linked to your account.</p>
+    <label class="field">Manual licence key
+      <input type="text" id="set-licence" placeholder="DRELVO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="row">
+      <button type="button" class="chip" id="verify-licence">Verify &amp; save</button>
+      <button type="button" class="chip" id="clear-licence">Remove saved key</button>
+    </div>
+    <p class="note" id="licence-msg" role="status"></p>
+
+    <hr>
+    <h3>Keyboard</h3>
+    <p class="note">Enter — send · Shift+Enter — new line · Ctrl/⌘+K — new conversation · Esc — close panels</p>
+    <p class="note">Conversations and settings stay in this browser only. Clearing browser site data deletes them.</p>
+  </div>
+</div>
+
+<script src="auth-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

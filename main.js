@@ -216,7 +216,9 @@
         navigator.clipboard.writeText(data.url).then(function () {
           var old = btn.textContent; btn.textContent = "Link copied!";
           setTimeout(function () { btn.textContent = old; }, 2000);
-        }).catch(function () {});
+        }).catch(function () { window.prompt("Copy this link:", data.url); });
+      } else {
+        window.prompt("Copy this link:", data.url);
       }
     });
   });
