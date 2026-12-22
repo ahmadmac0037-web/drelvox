@@ -1,18 +1,18 @@
 {
-  "version": "2.1.5",
-  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v2.1.5/Drelvo.zip",
-  "sha256": "35b9f3d0f2512db11ffab3f67b41d12644c53d72bd065e3def3ba191a89d43ed",
-  "size_bytes": 6591383,
-  "notes": "Roman Urdu/English/Urdu/Hindi reply-language matching, Play/Stop voice + voice speed, chat Retry, history restore on reopen.",
-  "published": "2026-12-19T17:47:29Z",
+  "version": "2.1.6",
+  "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/v2.1.6/Drelvo.zip",
+  "sha256": "ecd2e8812efc120e351ff61fef840dc19c75b75b62603cf546a8c5043c6ec2ef",
+  "size_bytes": 6618568,
+  "notes": "Roman Urdu replies now read in a Pakistani Urdu voice; Urdu numbers/dates spoken as words. English/Hindi voices unchanged.",
+  "published": "2026-12-22T04:22:38Z",
   "mobile": {
-    "version": "1.0.23",
+    "version": "1.0.24",
     "platform": "android",
-    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v1.0.23/Drelvox-Android-1.0.23.apk",
-    "sha256": "62ed7577520efa56f87c5c65ccbb63848a2c30d0142448e0ac0036e584bf0dd9",
-    "size_bytes": 5070321,
-    "notes": "Drelvox for Android 1.0.23 \u2014 Roman Urdu/English/Urdu/Hindi reply-language matching, Play/Stop voice + voice speed, chat Retry.",
-    "published": "2026-12-19"
+    "url": "https://github.com/ahmadmac0037-web/drelvox/releases/download/mobile-v1.0.24/Drelvox-Android-1.0.24.apk",
+    "sha256": "9b5efb48e471c3ee3e78fd5b4357294d9bf75773d3f07ee98a8b244a9afeffe2",
+    "size_bytes": 5094966,
+    "notes": "Roman Urdu read in Urdu when your phone has an Urdu voice; Urdu numbers/dates spoken as words; Stop silences long replies.",
+    "published": "2026-12-22"
   },
-  "signature": "d76e3128cd33431a2e7bc05033692143afdb9509e6d8ffa59098fe43bc666bec742d2daa22e05d3eb43b0d8609d3af829c497921cc9212836865b7f6a2156204"
+  "signature": "646580ad88817c2de5b6bda730005c3468f941dae9114a62f8ed83d67f5551e77edec8305f21b47b16190677ddeda0d15b3ae012df170d39763594d997317e0c"
 }
