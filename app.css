@@ -67,8 +67,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .msg.assistant .bubble{background:var(--panel);border:1px solid var(--line)}
 .msg.error .bubble{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.4)}
 .msg.note .bubble{background:rgba(244,114,182,.07);border:1px dashed rgba(244,114,182,.4);color:var(--muted);font-size:14px}
-.bubble{border-radius:16px;padding:13px 16px;overflow-wrap:anywhere}
-.bubble[dir="rtl"]{text-align:right;font-size:17px;line-height:1.9}
+.bubble{border-radius:16px;padding:13px 16px;overflow-wrap:break-word}
+.bubble[dir="rtl"],.bubble :dir(rtl){text-align:right;font-size:17px;line-height:1.9;letter-spacing:0;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Geeza Pro","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
 .bubble p{margin:0 0 10px}.bubble p:last-child{margin-bottom:0}
 .bubble h1,.bubble h2,.bubble h3,.bubble h4{margin:14px 0 8px;line-height:1.3}
 .bubble ul,.bubble ol{margin:0 0 10px 22px}
@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .composer textarea{flex:1;resize:none;max-height:180px;background:var(--panel);border:1px solid var(--line);
   border-radius:16px;color:var(--text);padding:12px 15px;font:inherit;line-height:1.5}
 .composer textarea:focus{outline:2px solid rgba(56,225,255,.5);outline-offset:1px}
-.composer textarea[dir="rtl"]{text-align:right}
+.composer textarea[dir="rtl"],.composer textarea:dir(rtl){text-align:right;letter-spacing:0;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Geeza Pro","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
 .mic.listening{border-color:var(--pink);box-shadow:0 0 0 3px rgba(244,114,182,.25)}
 .mic:disabled{opacity:.45;cursor:not-allowed}
 .fineprint{max-width:820px;margin:9px auto 0;color:var(--faint);font-size:12.5px;text-align:center}
@@ -137,3 +137,70 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .top-actions .chip{padding:6px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* accessibility bundle 2026-12-22 (staging) */
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:#0b1220;color:#38e1ff;
+  padding:10px 16px;border:1px solid #38e1ff;border-radius:10px;font-weight:600;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* responsive/mobile bundle 2026-12-22 (staging) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:820px){
+  /* 16px stops iOS Safari auto-zoom on focus */
+  .composer textarea,.field select,.field input[type="text"]{font-size:16px}
+  .chip{min-height:40px}
+  .msg-actions button{min-height:36px;padding:6px 12px}
+  .conv .mini{opacity:.75;padding:8px 10px}
+  .welcome h2{font-size:25px}
+}
+
+.noscript-note{border:1px solid rgba(56,225,255,.4);border-radius:14px;padding:16px 20px;margin:18px auto;max-width:720px;font-size:15.5px;line-height:1.6}
+.noscript-note a{color:#38e1ff}
+
+/* print / save-as-PDF (2026-12-22 staging): chat must print in full,
+   not clipped to one screen by the 100dvh shell. */
+@media print{
+@page{margin:14mm}
+html,body{height:auto}
+body{background:#fff!important;color:#111;font-size:11pt}
+*{color:#111!important;background:transparent!important;box-shadow:none!important;
+  animation:none!important;transition:none!important;border-color:#bbb!important}
+.sidebar,.composer-wrap,.top-actions,.msg-actions,.scrim,.modal,.suggest,
+.skip-link{display:none!important}
+.shell{display:block;height:auto;overflow:visible}
+.main{display:block}
+.topbar{border-bottom:1px solid #bbb;padding:0 0 8px}
+.messages{display:block;overflow:visible;padding:12px 0}
+.msg{max-width:none;margin:0 0 14px;break-inside:avoid}
+.bubble{border:1px solid #bbb}
+.bubble pre{overflow:visible;white-space:pre-wrap;word-break:break-word}
+a{text-decoration:underline}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+}
+
+/* RTL/bidi (2026-12-22 audit): inline code/links are LTR islands
+   inside Urdu text; sources block is English; Nastaliq headings
+   need the tall line-height or ascenders clip. */
+.bubble code{direction:ltr;unicode-bidi:isolate}
+.bubble a{unicode-bidi:isolate}
+.bubble[dir="rtl"] blockquote{border-left:none;border-right:3px solid var(--violet);padding-left:0;padding-right:12px}
+.bubble[dir="rtl"] h1,.bubble[dir="rtl"] h2,.bubble[dir="rtl"] h3,.bubble[dir="rtl"] h4{line-height:1.9}
+.sources{direction:ltr;text-align:left}
+.msg:has(>.bubble[dir="rtl"]) .who{text-align:right}
+.conv .t{unicode-bidi:plaintext}
+.topbar h1{unicode-bidi:plaintext}
+
+/* Markdown surface (2026-12-22 audit): wide tables scroll inside
+   the bubble, long URLs wrap, code blocks get a copy button. */
+.bubble .table-wrap{overflow-x:auto;margin:0 0 10px}
+.bubble table{border-collapse:collapse;font-size:14px;min-width:100%}
+.bubble th,.bubble td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.bubble th{background:rgba(0,0,0,.35)}
+.bubble a:dir(ltr){overflow-wrap:anywhere} /* long URLs wrap; Urdu link text keeps its joins */
+.bubble pre{position:relative}
+.bubble .code-copy{position:absolute;top:6px;right:6px;font-size:12px;
+  color:var(--muted);background:rgba(0,0,0,.5);border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px;cursor:pointer}
+.bubble .code-copy:hover{color:var(--cyan);border-color:var(--cyan)}
+@media print{.bubble .code-copy{display:none}
+  .bubble .table-wrap{overflow:visible}}

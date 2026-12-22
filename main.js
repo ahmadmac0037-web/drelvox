@@ -4,6 +4,7 @@
    ============================================================ */
 (function () {
   "use strict";
+  if (window.__drelvoxJsReady) window.__drelvoxJsReady();
 
   /* ---------- starfield ---------- */
   var stars = document.querySelector(".stars");
@@ -47,9 +48,12 @@
   var burger = document.querySelector(".burger");
   var nav = document.querySelector(".nav nav");
   if (burger && nav) {
-    burger.addEventListener("click", function () { nav.classList.toggle("open"); });
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
     nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") nav.classList.remove("open");
+      if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
     });
   }
 
@@ -72,7 +76,8 @@
   /* ---------- hero orb parallax (mouse) ---------- */
   var stage = document.querySelector(".orb-stage");
   var orb = document.querySelector(".orb");
-  if (stage && orb && window.matchMedia("(pointer:fine)").matches) {
+  if (stage && orb && window.matchMedia("(pointer:fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var raf = null;
     stage.addEventListener("mousemove", function (e) {
       if (raf) return;
@@ -92,6 +97,7 @@
   }
 
   /* ---------- card spotlight follows cursor ---------- */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   document.querySelectorAll(".card").forEach(function (card) {
     var raf = null;
     card.addEventListener("mousemove", function (e) {
@@ -194,9 +200,12 @@
       document.querySelectorAll(".faq-item.open").forEach(function (other) {
         other.classList.remove("open");
         other.querySelector(".faq-a").style.maxHeight = null;
+        var oq = other.querySelector(".faq-q");
+        if (oq) oq.setAttribute("aria-expanded", "false");
       });
       if (!open) {
         item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
         a.style.maxHeight = a.scrollHeight + "px";
       }
     });

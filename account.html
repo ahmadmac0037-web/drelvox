@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your account — Drelvox</title>
-<meta name="description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
+<meta name="description" content="Sign in to your Drelvox account with Google or email. Purchases unlock with the licence key emailed to you — paste it in Drelvox Settings on each Mac.">
 <link rel="canonical" href="https://drelvox.netlify.app/account.html">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
@@ -12,7 +12,8 @@
 <meta property="og:title" content="Your account — Drelvox">
 <meta property="og:description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
 <meta property="og:url" content="https://drelvox.netlify.app/account.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -20,6 +21,8 @@
 <meta name="twitter:title" content="Your account — Drelvox">
 <meta name="twitter:description" content="Sign in to your Drelvox account with Google or your email. Your account holds your sign-in. Purchases unlock with the licence key emailed to you — paste that key in Drelvox Settings on each Mac.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +37,7 @@
   }
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -41,15 +45,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -59,21 +65,22 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+<noscript><p class="noscript-note">Signing in needs JavaScript. Please enable JavaScript, or email <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a> and we will help. Your licence key from your purchase email still works in the Drelvox app Settings.</p></noscript>
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">Your account</p>
       <h1>One account.<br><span class="grad-text">Your licence key unlocks.</span></h1>
-      <p class="lead" style="max-width:640px;margin:18px auto 0">Sign in with Google, or use your email. This account holds your sign-in. A purchase unlocks with the licence key emailed to you — paste that key in Drelvox Settings on each Mac you use. Keep the key email safe; it is your proof of purchase.</p>
+      <p class="lead is-2">Sign in with Google, or use your email. This account holds your sign-in. A purchase unlocks with the licence key emailed to you — paste that key in Drelvox Settings on each Mac you use. Keep the key email safe; it is your proof of purchase.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="wrap" style="max-width:560px">
+    <div class="wrap is-3">
       <div class="account-card reveal in">
 
         <!-- ======== sign in ======== -->
@@ -82,14 +89,14 @@
           <p class="sub">Sign in to see your account. Signing in alone does not unlock Premium — your emailed licence key does that, in Drelvox Settings.</p>
           <button type="button" class="btn primary account-google" id="google-btn">Continue with Google</button>
           <div class="account-divider"><span>or use your email</span></div>
-          <form id="signin-form" novalidate>
+          <form method="post" id="signin-form" novalidate>
             <div class="field">
               <label for="si-email">Email</label>
-              <input id="si-email" type="email" autocomplete="email" placeholder="you@example.com">
+              <input id="si-email" name="email" type="email" autocomplete="username" inputmode="email" enterkeyhint="next" required maxlength="254" aria-describedby="signin-msg" placeholder="you@example.com">
             </div>
             <div class="field">
               <label for="si-password">Password</label>
-              <input id="si-password" type="password" autocomplete="current-password" placeholder="Your password">
+              <input id="si-password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required maxlength="128" aria-describedby="signin-msg" placeholder="Your password">
             </div>
             <p class="form-msg" id="signin-msg" role="alert"></p>
             <button class="btn primary account-submit" type="submit">Sign in</button>
@@ -104,22 +111,22 @@
         <div class="account-panel" id="panel-signup" hidden>
           <h2>Create your account</h2>
           <p class="sub">A minute from now, you will have a Drelvox sign-in. Purchases still unlock with the licence key emailed to you.</p>
-          <form id="signup-form" novalidate>
+          <form method="post" id="signup-form" novalidate>
             <div class="field">
               <label for="su-name">Your name</label>
-              <input id="su-name" type="text" autocomplete="name" placeholder="Your name">
+              <input id="su-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required maxlength="100" aria-describedby="signup-msg" placeholder="Your name">
             </div>
             <div class="field">
               <label for="su-email">Email</label>
-              <input id="su-email" type="email" autocomplete="email" placeholder="you@example.com">
+              <input id="su-email" name="email" type="email" autocomplete="username" inputmode="email" enterkeyhint="next" required maxlength="254" aria-describedby="signup-msg" placeholder="you@example.com">
             </div>
             <div class="field">
               <label for="su-phone">Phone <span class="opt">(optional)</span></label>
-              <input id="su-phone" type="tel" autocomplete="tel" placeholder="+1 555 000 1234">
+              <input id="su-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="32" aria-describedby="signup-msg" placeholder="+1 555 000 1234">
             </div>
             <div class="field">
               <label for="su-password">Password</label>
-              <input id="su-password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+              <input id="su-password" name="password" type="password" autocomplete="new-password" enterkeyhint="go" required minlength="6" maxlength="128" aria-describedby="signup-msg" placeholder="At least 6 characters">
             </div>
             <p class="form-msg" id="signup-msg" role="alert"></p>
             <button class="btn primary account-submit" type="submit">Create account</button>
@@ -134,10 +141,10 @@
         <div class="account-panel" id="panel-reset" hidden>
           <h2>Reset your password</h2>
           <p class="sub">Tell us your account email and we'll send you a link to set a new password.</p>
-          <form id="reset-form" novalidate>
+          <form method="post" id="reset-form" novalidate>
             <div class="field">
               <label for="rs-email">Email</label>
-              <input id="rs-email" type="email" autocomplete="email" placeholder="you@example.com">
+              <input id="rs-email" name="email" type="email" autocomplete="username" inputmode="email" enterkeyhint="send" required maxlength="254" aria-describedby="reset-msg" placeholder="you@example.com">
             </div>
             <p class="form-msg" id="reset-msg" role="alert"></p>
             <button class="btn primary account-submit" type="submit">Email me a reset link</button>
@@ -152,14 +159,14 @@
         <div class="account-panel" id="panel-newpass" hidden>
           <h2>Set a new password</h2>
           <p class="sub">You followed the link from your email — choose the password you'll sign in with from now on.</p>
-          <form id="newpass-form" novalidate>
+          <form method="post" id="newpass-form" novalidate>
             <div class="field">
               <label for="np-password">New password</label>
-              <input id="np-password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+              <input id="np-password" name="password" type="password" autocomplete="new-password" enterkeyhint="next" required minlength="6" maxlength="128" aria-describedby="newpass-msg" placeholder="At least 6 characters">
             </div>
             <div class="field">
               <label for="np-confirm">New password, once more</label>
-              <input id="np-confirm" type="password" autocomplete="new-password" placeholder="The same password again">
+              <input id="np-confirm" name="password-confirm" type="password" autocomplete="new-password" enterkeyhint="go" required minlength="6" maxlength="128" aria-describedby="newpass-msg" placeholder="The same password again">
             </div>
             <p class="form-msg" id="newpass-msg" role="alert"></p>
             <button class="btn primary account-submit" type="submit">Set new password</button>
@@ -173,6 +180,7 @@
           <p class="account-owns-title">Purchases linked to this account:</p>
           <ul class="account-owns" id="account-owns"></ul>
           <button type="button" class="btn ghost account-submit" id="signout-btn">Sign out</button>
+          <p class="sub">Signing out removes only the session from this browser. Web-app conversations and a saved licence key stay in this browser until you delete them in the web app's Settings — do that on a shared computer.</p>
         </div>
 
       </div>
@@ -185,13 +193,13 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -200,14 +208,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -216,14 +224,14 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
 
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
-<script src="account.js"></script>
+<script src="auth-config.js" defer></script>
+<script src="main.js" defer></script>
+<script src="account.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>

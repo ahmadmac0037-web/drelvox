@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ — Drelvox, the AI Desktop Assistant for Mac</title>
-<meta name="description" content="Answers about Drelvox, the AI desktop assistant for Mac: platforms, pricing, Cloud vs your own API key, memory and privacy, languages, refunds and the Android app.">
+<meta name="description" content="Answers about Drelvox, the AI desktop assistant for Mac: platforms, pricing, Cloud vs your own API key, memory, privacy, languages and refunds.">
 <link rel="canonical" href="https://drelvox.netlify.app/faq.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drelvox">
 <meta property="og:title" content="FAQ — Drelvox, the AI Desktop Assistant for Mac">
 <meta property="og:description" content="Answers about Drelvox, the AI desktop assistant for Mac: platforms, pricing, Cloud vs your own API key, memory and privacy, languages, refunds and the Android app.">
 <meta property="og:url" content="https://drelvox.netlify.app/faq.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="FAQ — Drelvox, the AI Desktop Assistant for Mac">
 <meta name="twitter:description" content="Answers about Drelvox, the AI desktop assistant for Mac: platforms, pricing, Cloud vs your own API key, memory and privacy, languages, refunds and the Android app.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,6 +158,7 @@
   ]
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -162,15 +166,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -180,12 +186,12 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">FAQ</p>
       <h1>Questions,<br><span class="grad-text">answered plainly.</span></h1>
@@ -193,100 +199,101 @@
   </section>
 
   <section class="tight">
-    <div class="wrap" style="max-width:840px">
+    <div class="wrap is-35">
       <div class="reveal in">
         <div class="faq-item">
-          <button class="faq-q">What exactly is Drelvox?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Drelvox is an AI character that lives inside your Mac. It holds real voice conversations, has a personality you choose (assistant, mentor, best friend — or one you create), remembers you over time, and helps with everyday things on your Mac. Think less “software you operate”, more “someone who lives in your computer”.</p></div>
+          <button class="faq-q" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">What exactly is Drelvox?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><p>Drelvox is an AI character that lives inside your Mac. It holds real voice conversations, has a personality you choose (assistant, mentor, best friend — or one you create), remembers you over time, and helps with everyday things on your Mac. Think less “software you operate”, more “someone who lives in your computer”.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Is Drelvox only for Mac? What about Windows?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Drelvox's home is the Mac — that is where it lives, remembers and helps, using the Mac's native strengths: tap-to-talk and hands-free voice, AppleScript-powered control, and a memory database on your Mac. You need macOS 13 or later (Intel or Apple Silicon; Apple Silicon recommended). There is also a free, full Android app that stands on its own — no Mac needed — with optional pairing to your Mac over Wi-Fi, and a Windows version is coming soon.</p></div>
+          <button class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">Is Drelvox only for Mac? What about Windows?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><p>Drelvox's home is the Mac — that is where it lives, remembers and helps, using the Mac's native strengths: tap-to-talk and hands-free voice, AppleScript-powered control, and a memory database on your Mac. You need macOS 13 or later (Intel or Apple Silicon; Apple Silicon recommended). There is also a free, full Android app that stands on its own — no Mac needed — with optional pairing to your Mac over Wi-Fi, and a Windows version is coming soon.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">How much does it cost, really?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Downloading is free, and free use includes 30 Cloud messages a day (900 a month). To own Drelvox, Lifetime is a single $40 payment — yours for life, on up to 3 Macs, with all updates of this generation and the first month of Drelvox Cloud free at Basic limits, for 30 days from your first Cloud use. After that free month, either use your own API key (you pay your provider directly; we set no limits) or keep Cloud: Basic at $10/month or Power at $30/month. Cloud plans also stand on their own — no Lifetime required.</p></div>
+          <button class="faq-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">How much does it cost, really?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><p>Downloading is free, and free use includes 30 Cloud messages a day (900 a month). To own Drelvox, Lifetime is a single $40 payment — yours for life, on up to 3 Macs, with all updates of this generation and the first month of Drelvox Cloud free at Basic limits, for 30 days from your first Cloud use. After that free month, either use your own API key (you pay your provider directly; we set no limits) or keep Cloud: Basic at $10/month or Power at $30/month. Cloud plans also stand on their own — no Lifetime required.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">What is the difference between my own API key and Drelvox Cloud?<span class="arr">+</span></button>
-          <div class="faq-a"><p>With your own key, the AI runs on your account with an AI provider: unlimited from our side, billed by them, key stored safely on your Mac, and your message plus memory context go directly to your provider. With Drelvox Cloud, we run everything for a flat monthly price — no keys, no setup, and no Lifetime required. Exact limits: free 30 messages a day and 900 a month; Cloud Basic 300 a day and 6,000 a month; Cloud Power 1,050 a day and 21,000 a month, with fair-use per-minute caps (5 free, 20 Basic, 40 Power). Limits are per licence and shared across your Macs. You can switch between Cloud and your own key at any time.</p></div>
+          <button class="faq-q" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">What is the difference between my own API key and Drelvox Cloud?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4"><p>With your own key, the AI runs on your account with an AI provider: unlimited from our side, billed by them, key stored safely on your Mac, and your message plus memory context go directly to your provider. With Drelvox Cloud, we run everything for a flat monthly price — no keys, no setup, and no Lifetime required. Exact limits: free 30 messages a day and 900 a month; Cloud Basic 300 a day and 6,000 a month; Cloud Power 1,050 a day and 21,000 a month, with fair-use per-minute caps (5 free, 20 Basic, 40 Power). Limits are per licence and shared across your Macs. You can switch between Cloud and your own key at any time.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">If I stop paying for Cloud, do I lose Drelvox?<span class="arr">+</span></button>
-          <div class="faq-a"><p>No. Lifetime means the app is yours. If Cloud ends, just add your own API key and keep going — your character, settings and memory database are untouched, because all of that lives on your Mac. And if you never bought Lifetime, a Cloud plan on its own still unlocks Premium while it runs.</p></div>
+          <button class="faq-q" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">If I stop paying for Cloud, do I lose Drelvox?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5"><p>No. Lifetime means the app is yours. If Cloud ends, just add your own API key and keep going — your character, settings and memory database are untouched, because all of that lives on your Mac. And if you never bought Lifetime, a Cloud plan on its own still unlocks Premium while it runs.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Where is my memory stored? Is my data sold?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Your memory is stored in a database on your own Mac. You can open the memory viewer in the app to see, correct or delete anything Drelvox knows, and we never sell user data or memories. To generate a reply, your message, the recent conversation and the memory facts used as context are sent to the AI that answers: through Drelvox Cloud to our AI provider on Cloud and free replies, or directly to your provider with your own API key. Spoken replies send the reply text to the voice engine in use, and hands-free mode keeps the microphone listening while it is on. The Privacy Policy has the full picture.</p></div>
+          <button class="faq-q" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">Where is my memory stored? Is my data sold?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><p>Your memory is stored in a database on your own Mac. You can open the memory viewer in the app to see, correct or delete anything Drelvox knows, and we never sell user data or memories. To generate a reply, your message, the recent conversation and the memory facts used as context are sent to the AI that answers: through Drelvox Cloud to our AI provider on Cloud and free replies, or directly to your provider with your own API key. Spoken replies send the reply text to the voice engine in use, and hands-free mode keeps the microphone listening while it is on. The Privacy Policy has the full picture.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Which languages does Drelvox speak?<span class="arr">+</span></button>
-          <div class="faq-a"><p>English, Urdu and Hindi at launch — in both voice and chat. You can set a language per character, and more languages are planned over time.</p></div>
+          <button class="faq-q" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">Which languages does Drelvox speak?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7"><p>English, Urdu and Hindi at launch — in both voice and chat. You can set a language per character, and more languages are planned over time.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Can Drelvox really control my Mac? Is that safe?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Drelvox can open and close apps, play music or videos, find and create files, report battery, memory and storage, draft messages for your approval, and more. Safety is built in: anything risky — deleting, changing, sending — needs your explicit permission first, risky actions are permission-gated, and you can stop Drelvox at any moment. macOS will also ask you to grant Accessibility permission before any of this works.</p></div>
+          <button class="faq-q" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">Can Drelvox really control my Mac? Is that safe?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8"><p>Drelvox can open and close apps, play music or videos, find and create files, report battery, memory and storage, draft messages for your approval, and more. Safety is built in: anything risky — deleting, changing, sending — needs your explicit permission first, risky actions are permission-gated, and you can stop Drelvox at any moment. macOS will also ask you to grant Accessibility permission before any of this works.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">What is “Your World”? Is it personal yet?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Your World is a preview today: the app does not show sample picks — the examples on this website are illustrations only, and in the app Your World stays empty until real picks exist. Personal picks chosen from your interests are still being built, and there are no affiliate links or sponsored picks in Drelvox today. If a paid pick ever appears, it will be labelled “Sponsored” right on the pick — never disguised as a personal recommendation.</p></div>
+          <button class="faq-q" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">What is “Your World”? Is it personal yet?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9"><p>Your World is a preview today: the app does not show sample picks — the examples on this website are illustrations only, and in the app Your World stays empty until real picks exist. Personal picks chosen from your interests are still being built, and there are no affiliate links or sponsored picks in Drelvox today. If a paid pick ever appears, it will be labelled “Sponsored” right on the pick — never disguised as a personal recommendation.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">When can I call Drelvox from my phone?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Now — on Android. Drelvox for Android is a free, full standalone app you download from this website (it will come to the Play Store later): the same beings, voice, memory, connectors and settings on your phone, with its own memory database on the phone — no Mac needed. Pairing with Drelvox on your Mac over your own Wi-Fi is optional, if you want the Mac as the brain. The app itself is free; Premium unlocks with the same licence as Mac.</p></div>
+          <button class="faq-q" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">When can I call Drelvox from my phone?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-10" role="region" aria-labelledby="faq-q-10"><p>Now — on Android. Drelvox for Android is a free, full standalone app you download from this website (it will come to the Play Store later): the same beings, voice, memory, connectors and settings on your phone, with its own memory database on the phone — no Mac needed. Pairing with Drelvox on your Mac over your own Wi-Fi is optional, if you want the Mac as the brain. The app itself is free; Premium unlocks with the same licence as Mac.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">How do I pay? What is the refund policy?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Clicking Buy lets you choose how to pay. Card checkout is instant — your licence key arrives by email and activates in Drelvox Settings. Crypto (USDT on BNB Smart Chain, BEP20) activates after we confirm your payment — email your transaction hash and plan to drelvosupport@gmail.com. JazzCash / EasyPaisa local payment for Pakistan is coming soon. Lifetime is delivered on payment confirmation and is a final sale. A started Cloud month is not refundable, but if we cannot provide you with working access, you receive a full refund, and duplicate payments are always returned. Card plans renew until cancelled; crypto covers a single month and never auto-renew.</p></div>
+          <button class="faq-q" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11">How do I pay? What is the refund policy?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-11" role="region" aria-labelledby="faq-q-11"><p>Clicking Buy lets you choose how to pay. Card checkout is instant — your licence key arrives by email and activates in Drelvox Settings. Crypto (USDT on BNB Smart Chain, BEP20) activates after we confirm your payment — email your transaction hash and plan to drelvosupport@gmail.com. JazzCash / EasyPaisa local payment for Pakistan is coming soon. Lifetime is delivered on payment confirmation and is a final sale. A started Cloud month is not refundable, but if we cannot provide you with working access, you receive a full refund, and duplicate payments are always returned. Card plans renew until cancelled; crypto covers a single month and never auto-renew.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Can I create my own character?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Yes — you can create your own custom character on your Mac: its name, personality traits, speaking style, voice and look. The six beings of light are Drelvox's built-in characters: Aurel is free, and the other five Premium beings — each with its own matched voice — come included with Lifetime and every Cloud plan. There are no separate voice or character packs to buy.</p></div>
+          <button class="faq-q" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12">Can I create my own character?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-12" role="region" aria-labelledby="faq-q-12"><p>Yes — you can create your own custom character on your Mac: its name, personality traits, speaking style, voice and look. The six beings of light are Drelvox's built-in characters: Aurel is free, and the other five Premium beings — each with its own matched voice — come included with Lifetime and every Cloud plan. There are no separate voice or character packs to buy.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Which characters are free, and which are Premium?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Aurel — a being of living light — is the default character, free with every account, forever. The other five beings (Nova, Astra, Orin, Flint and Selene) are Premium. Premium beings come included with any paid plan — Lifetime, Cloud Basic or Cloud Power. There are no separate character packs to buy. Every being has its own matching voice, and switching beings never resets your memory. Meet them all on the <a href="characters.html" style="color:var(--cyan)">characters page</a>.</p></div>
+          <button class="faq-q" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13">Which characters are free, and which are Premium?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-13" role="region" aria-labelledby="faq-q-13"><p>Aurel — a being of living light — is the default character, free with every account, forever. The other five beings (Nova, Astra, Orin, Flint and Selene) are Premium. Premium beings come included with any paid plan — Lifetime, Cloud Basic or Cloud Power. There are no separate character packs to buy. Every being has its own matching voice, and switching beings never resets your memory. Meet them all on the <a class="is-36" href="characters.html">characters page</a>.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">What are connectors? Which services can Drelvox connect to?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Connectors link Drelvox to the services and AI engines you already use. Coming soon: Gmail, Google Calendar and Google Drive with your own Google sign-in (read-only) — Google sign-in is not switched on in the current build yet. Working today: AI engines — Google Gemini, OpenAI, Anthropic's Claude and your own OmniRoute gateway — with your own API keys. A one-click directory adds ready-made connectors such as Notion, GitHub, Stripe, vidIQ and Adobe for Creativity, and because Drelvox speaks the open MCP standard, you can search the official MCP Registry — more than 6,100 published servers — from inside the app and add any of them. AI-engine and MCP connectors work in Drelvox today — and they are a Premium feature, included with Lifetime and with every Cloud plan, not with free use.</p></div>
+          <button class="faq-q" id="faq-q-14" aria-expanded="false" aria-controls="faq-a-14">What are connectors? Which services can Drelvox connect to?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-14" role="region" aria-labelledby="faq-q-14"><p>Connectors link Drelvox to the services and AI engines you already use. Coming soon: Gmail, Google Calendar and Google Drive with your own Google sign-in (read-only) — Google sign-in is not switched on in the current build yet. Working today: AI engines — Google Gemini, OpenAI, Anthropic's Claude and your own OmniRoute gateway — with your own API keys. A one-click directory adds ready-made connectors such as Notion, GitHub, Stripe, vidIQ and Adobe for Creativity, and because Drelvox speaks the open MCP standard, you can search the official MCP Registry — more than 6,100 published servers — from inside the app and add any of them. AI-engine and MCP connectors work in Drelvox today — and they are a Premium feature, included with Lifetime and with every Cloud plan, not with free use.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Do connectors use my own accounts and keys? Where do they live?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Yes — always yours. Google connectors sign in with your own Google account and only ever read. AI engines use your own API keys, and MCP connectors use the sign-in or key those services themselves ask for. Everything is stored in a protected file on your own device, never on our servers, and the app never shows a full key back to you or anyone else. Disconnecting a connector removes the connection and its credentials.</p></div>
+          <button class="faq-q" id="faq-q-15" aria-expanded="false" aria-controls="faq-a-15">Do connectors use my own accounts and keys? Where do they live?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-15" role="region" aria-labelledby="faq-q-15"><p>Yes — always yours. Google connectors sign in with your own Google account and only ever read. AI engines use your own API keys, and MCP connectors use the sign-in or key those services themselves ask for. Everything is stored in a protected file on your own device, never on our servers, and the app never shows a full key back to you or anyone else. Disconnecting a connector removes the connection and its credentials.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">What is AI Council? Do several AIs really answer together?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Yes — that is exactly what it does. With AI Council on (a Premium feature), every AI engine you have connected and ticked in — ChatGPT, Muse, Gemini, DeepSeek, Qwen, Groq, OpenRouter — researches your question in parallel and drafts its own answer. They then cross-check each other's drafts, and one lead engine merges the best result into the single answer you see, with a note saying which engines worked. Free routes (Gemini free tier, Groq free plan, OpenRouter's free route) are ordered first; the others run on your own paid keys, and each engine card says which it is. If an engine hits its limit it is skipped and rejoins automatically when the limit resets. Only the lead engine can use tools, so actions run once. Council answers are slower than single-engine ones, and your message goes to every ticked engine — see the Privacy Policy.</p></div>
+          <button class="faq-q" id="faq-q-16" aria-expanded="false" aria-controls="faq-a-16">What is AI Council? Do several AIs really answer together?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-16" role="region" aria-labelledby="faq-q-16"><p>Yes — that is exactly what it does. With AI Council on (a Premium feature), every AI engine you have connected and ticked in — ChatGPT, Muse, Gemini, DeepSeek, Qwen, Groq, OpenRouter — researches your question in parallel and drafts its own answer. They then cross-check each other's drafts, and one lead engine merges the best result into the single answer you see, with a note saying which engines worked. Free routes (Gemini free tier, Groq free plan, OpenRouter's free route) are ordered first; the others run on your own paid keys, and each engine card says which it is. If an engine hits its limit it is skipped and rejoins automatically when the limit resets. Only the lead engine can use tools, so actions run once. Council answers are slower than single-engine ones, and your message goes to every ticked engine — see the Privacy Policy.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Can Drelvox wake when I call its name?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Yes, with hands-free mode switched on in Settings. Say your character's name — Aurel, for example — and Drelvox wakes and starts listening on its own. Hands-free keeps the microphone listening while it is on; with it off, Drelvox listens only when you tap the mic (tap to talk).</p></div>
+          <button class="faq-q" id="faq-q-17" aria-expanded="false" aria-controls="faq-a-17">Can Drelvox wake when I call its name?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-17" role="region" aria-labelledby="faq-q-17"><p>Yes, with hands-free mode switched on in Settings. Say your character's name — Aurel, for example — and Drelvox wakes and starts listening on its own. Hands-free keeps the microphone listening while it is on; with it off, Drelvox listens only when you tap the mic (tap to talk).</p></div>
         </div>
       </div>
 
-      <div class="cta-band reveal" style="margin-top:44px">
+      <div class="cta-band reveal is-8">
         <h2>Still curious?</h2>
-        <p class="lead center" style="margin:0 auto 6px">The fastest answer is a conversation. Download Drelvox and ask it yourself.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-28">The fastest answer is a conversation. Download Drelvox and ask it yourself.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="download.html">Download for Mac — free</a>
         </div>
       </div>
     </div>
   </section>
+<section class="section"><div class="wrap"><h2>Go deeper</h2><p>New here? Start with <a href="what-is-drelvox.html">what Drelvox is</a>, see <a href="connectors-in-drelvox.html">how connectors link your services</a>, <a href="meet-the-beings.html">meet the six beings</a>, and read <a href="why-drelvox-lives-on-your-mac.html">why Drelvox lives on your Mac</a>.</p></div></section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -295,14 +302,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -311,13 +318,11 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>

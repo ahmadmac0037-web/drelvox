@@ -11,7 +11,8 @@
 <meta property="og:title" content="Support — Drelvox">
 <meta property="og:description" content="Drelvox support: email help from a real human, API-key setup help, getting-started help, payment help and refunds in plain words.">
 <meta property="og:url" content="https://drelvox.netlify.app/support.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="Support — Drelvox">
 <meta name="twitter:description" content="Drelvox support: email help from a real human, API-key setup help, getting-started help, payment help and refunds in plain words.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +36,7 @@
   }
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -40,15 +44,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -58,16 +64,16 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">Support</p>
       <h1>A real human,<br><span class="grad-text">ready to help.</span></h1>
-      <p class="lead" style="margin-top:18px">Support is by email, from a real human — for every customer, free or paid. We aim to reply within one business day; payment and licence-key emails are checked first.</p>
+      <p class="lead is-4">Support is by email, from a real human — for every customer, free or paid. We aim to reply within one business day; payment and licence-key emails are checked first.</p>
     </div>
   </section>
 
@@ -77,17 +83,17 @@
       <div class="grid g3">
         <div class="card reveal">
           <span class="tag">Email</span>
-          <h3>✉️ Email us</h3>
-          <p>Write to <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20support%20%E2%80%94%20%5Btopic%5D&body=Hi%2C%20I%20need%20help%20with%3A%5Cn%5CnDevice%20%28Mac%20model/macOS%20or%20Android%20version%29%3A%20%5CnDrelvox%20version%20%28Settings%29%3A%20%5CnWhat%20happened%20/%20what%20I%20tapped%20just%20before%3A%20%5CnOrder%20reference%20or%20transaction%20hash%20%28payment%20questions%20only%29%3A%20"><b style="color:var(--text)">drelvosupport@gmail.com</b></a> — we read everything and aim to reply within one business day. If your question is about a payment, include your order reference or transaction hash so we can find you quickly.</p>
+          <h2 class="card-h">✉️ Email us</h2>
+          <p>Write to <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20support%20%E2%80%94%20%5Btopic%5D&body=Hi%2C%20I%20need%20help%20with%3A%5Cn%5CnDevice%20%28Mac%20model/macOS%20or%20Android%20version%29%3A%20%5CnDrelvox%20version%20%28Settings%29%3A%20%5CnWhat%20happened%20/%20what%20I%20tapped%20just%20before%3A%20%5CnOrder%20reference%20or%20transaction%20hash%20%28payment%20questions%20only%29%3A%20"><b class="is-26">drelvosupport@gmail.com</b></a> — we read everything and aim to reply within one business day. If your question is about a payment, include your order reference or transaction hash so we can find you quickly.</p>
         </div>
         <div class="card reveal d1">
           <span class="tag violet">Answers first</span>
-          <h3>❓ FAQ</h3>
+          <h2 class="card-h">❓ FAQ</h2>
           <p>Most questions — pricing, Cloud limits, privacy, the Android app — are answered plainly in the <a href="faq.html">FAQ</a>. It is the fastest place to check before writing.</p>
         </div>
         <div class="card reveal d2">
           <span class="tag pink">Plans</span>
-          <h3>💳 Pricing &amp; payments</h3>
+          <h2 class="card-h">💳 Pricing &amp; payments</h2>
           <p>Exact prices, Cloud limits and payment options live on the <a href="pricing.html">pricing page</a>. Cloud plans stand on their own — no Lifetime required.</p>
         </div>
       </div>
@@ -120,7 +126,7 @@
         <h2>Learn it as you go</h2>
         <p class="lead">Drelvox explains itself in the app — the welcome screen, Settings, and plain-words messages when something needs your attention. The essentials:</p>
       </div>
-      <div class="grid g3" style="margin-top:44px">
+      <div class="grid g3 is-8">
         <div class="card reveal"><h3>👋 First meeting</h3><p>Replay the welcome screen any time from Settings. Meet your character, pick a language, and tap the mic to talk — or switch on hands-free and call your character by name.</p></div>
         <div class="card reveal d1"><h3>🔑 Your own API key</h3><p>Get a key from your provider, paste it into the engine's card in Plugins, and talk with no limits from us. Stuck? Email support and we will walk you through it.</p></div>
         <div class="card reveal d2"><h3>🌍 English, Urdu, Hindi</h3><p>Drelvox speaks and listens in English, Urdu and Hindi — set the language in Settings, and just talk the way you talk at home.</p></div>
@@ -144,10 +150,11 @@
         <span class="pay-chip">₿ Crypto (USDT)</span>
         <span class="pay-chip">📱 JazzCash / EasyPaisa — coming soon</span>
       </div>
-      <div class="steps reveal" style="margin-top:36px;max-width:840px;margin-left:auto;margin-right:auto">
+      <div class="steps reveal is-64">
         <div class="step"><div class="n"></div><div><h3>Card pays, Drelvox unlocks — instantly</h3><p>Pay by card at checkout and your licence key arrives by email right away — paste it in Drelvox Settings to unlock Premium. Nothing to upload, nothing to wait for.</p></div></div>
         <div class="step"><div class="n"></div><div><h3>Crypto: send USDT on BNB Smart Chain (BEP20)</h3><p>Choose Crypto when you click Buy — it shows the exact USDT amount and the wallet address, with a copy button. Send only on the BNB Smart Chain (BEP20) network; sending on any other network will lose the payment.</p></div></div>
         <div class="step"><div class="n"></div><div><h3>Email us your transaction hash</h3><p>After paying, email your transaction hash and chosen plan to <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20crypto%20payment%20%E2%80%94%20%5Bplan%5D&body=Hi%2C%20I%20paid%20%5Bamount%5D%20USDT%20%28BEP20%29%20for%20Drelvox%20%5BLifetime%20/%20Cloud%20Basic%20/%20Cloud%20Power%5D.%5CnTransaction%20hash%3A%20%5CnPlease%20email%20my%20licence%20key%20to%20this%20address.">drelvosupport@gmail.com</a> so we can match your payment.</p></div></div>
+        <div class="step"><div class="n"></div><div><h3>Just came back from checkout?</h3><p>See <a href="after-checkout.html">what happens after checkout</a> — where your key arrives, how to unlock, and what closing checkout without paying means.</p></div></div>
         <div class="step"><div class="n"></div><div><h3>Your licence key arrives by email</h3><p>Once we confirm the payment, your licence key is emailed to you — paste it in Drelvox Settings to unlock Premium. JazzCash / EasyPaisa local payment for Pakistan is coming soon.</p></div></div>
       </div>
     </div>
@@ -160,7 +167,7 @@
         <p class="kicker">Troubleshooting</p>
         <h2>Something not working?<br><span class="grad-text">Try these first.</span></h2>
       </div>
-      <div class="grid g3" style="margin-top:36px">
+      <div class="grid g3 is-17">
         <div class="card reveal"><h3>🔇 No sound / Drelvox seems silent</h3><p>Check your Mac or phone output volume first — a reply can be playing too quietly to hear. Then check the output device in system sound settings, and try typing a message: if text replies arrive, the AI is fine and only audio needs attention.</p></div>
         <div class="card reveal"><h3>🎙️ Microphone not hearing you</h3><p>Allow microphone permission when macOS or Android asks (System Settings → Privacy &amp; Security → Microphone on Mac; app permissions on Android). Speak after tapping the mic, in a quieter spot. Typing always works while you sort the mic out.</p></div>
         <div class="card reveal"><h3>📱 Android blocks the install</h3><p>The Android app is a direct download, not from the Play Store yet, so your phone may ask you to allow installs from your browser — that prompt is normal. Allow it for your browser only, install, then you can turn it back off. Android 8 or later is required.</p></div>
@@ -182,10 +189,10 @@
         <p class="kicker">Licence &amp; billing help</p>
         <h2>Lost key, new Mac, or cancelling?</h2>
       </div>
-      <div class="grid g3" style="margin-top:36px">
+      <div class="grid g3 is-17">
         <div class="card reveal"><h3>🔑 Lost your licence key?</h3><p>Your licence key was emailed to you at purchase — search your inbox (and spam) for the purchase email first. Still lost? Email <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20%E2%80%94%20lost%20licence%20key&body=Hi%2C%20I%20lost%20my%20licence%20key.%20I%20am%20writing%20from%20my%20purchase%20email.%5CnPlan%20%28Lifetime%20/%20Cloud%20Basic%20/%20Cloud%20Power%29%3A%20%5CnRoughly%20when%20I%20bought%20it%3A%20%5CnOrder%20reference%20or%20transaction%20hash%20%28if%20known%29%3A%20">drelvosupport@gmail.com</a> <b>from the email address you bought with</b>, tell us the plan and roughly when you bought it, and we will re-send or re-issue your key after checking the purchase. Signing in to your Drelvox account does not by itself unlock Premium — the key, pasted in Drelvox Settings, does.</p></div>
         <div class="card reveal"><h3>💻 Moving to a new Mac</h3><p>Install Drelvox on the new Mac and paste the same licence key in Settings. Lifetime covers up to 3 Macs. If you are replacing a Mac and hit the limit, deactivate Drelvox on the old Mac first (Settings → Licence → Deactivate), then activate on the new one. No old Mac any more? Email support from your purchase email and we will free the slot. Your memory database lives on your old Mac — copy or export it before wiping that machine; it is not stored on our servers.</p></div>
-        <div class="card reveal"><h3>✋ Cancel a card Cloud plan</h3><p>Card subscriptions are managed by Freemius, our merchant of record. Sign in at <a href="https://users.freemius.com" target="_blank" rel="noopener">users.freemius.com</a> with the email you bought with, open <b>Licenses</b> (or <b>Renewals &amp; Billing</b>), select your Drelvox plan and choose <b>Cancel Auto-Renew</b>. Cloud stays active to the end of the month you paid for. Cannot get in? Email <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20%E2%80%94%20cancel%20my%20Cloud%20plan&body=Hi%2C%20please%20cancel%20auto-renew%20for%20my%20Cloud%20plan.%20I%20am%20writing%20from%20my%20purchase%20email.%5CnPlan%20%28Cloud%20Basic%20/%20Cloud%20Power%29%3A%20">drelvosupport@gmail.com</a> from your purchase email and we will cancel it for you. Deleting the app does not cancel a subscription.</p></div>
+        <div class="card reveal"><h3>✋ Cancel a card Cloud plan</h3><p>Card subscriptions are managed by Freemius, our merchant of record. Sign in at <a href="https://customers.freemius.com" target="_blank" rel="noopener">customers.freemius.com</a> with the email you bought with, open <b>Licenses</b> (or <b>Renewals &amp; Billing</b>), select your Drelvox plan and choose <b>Cancel Auto-Renew</b>. Cloud stays active to the end of the month you paid for. Cannot get in? Email <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20%E2%80%94%20cancel%20my%20Cloud%20plan&body=Hi%2C%20please%20cancel%20auto-renew%20for%20my%20Cloud%20plan.%20I%20am%20writing%20from%20my%20purchase%20email.%5CnPlan%20%28Cloud%20Basic%20/%20Cloud%20Power%29%3A%20">drelvosupport@gmail.com</a> from your purchase email and we will cancel it for you. Deleting the app does not cancel a subscription.</p></div>
         <div class="card reveal"><h3>🍎 macOS blocks the first launch?</h3><p>Drelvox is not yet notarised by Apple. Right-click (or Control-click) Drelvox in Applications → <b>Open</b> → <b>Open</b>. If macOS still refuses, open <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>. If your Mac offers Apple's free Command Line Tools, accept the install — Drelvox uses the Mac's built-in Python. Drelvox needs macOS 13 or later.</p></div>
         <div class="card reveal"><h3>₿ Crypto payment rules, plainly</h3><p>Send the exact USDT amount on <b>BNB Smart Chain (BEP20) only</b> — other networks cannot be recovered. One transaction hash activates one licence, once. If you underpay, email us: you can top up the difference within 7 days, or ask for a refund of what arrived minus the network fee. Overpaid? Email us and we will refund the difference minus the network fee, or credit it. A crypto Cloud month runs about 31 days from when your key is issued and never auto-renews — pay again and email the new hash to renew.</p></div>
         <div class="card reveal"><h3>↩️ Asking for a refund</h3><p>Lifetime is a final sale and a started Cloud month is not refundable — but if we cannot give you working access, you get a full refund, and duplicate payments are always returned. Email <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20%E2%80%94%20refund%20request&body=Hi%2C%20I%20am%20asking%20for%20a%20refund.%20I%20am%20writing%20from%20my%20purchase%20email.%5CnPlan%3A%20%5CnOrder%20reference%20or%20transaction%20hash%3A%20%5CnWhy%20%28no%20working%20access%20/%20duplicate%20payment%20/%20other%29%3A%20">drelvosupport@gmail.com</a> from your purchase email with your order reference or transaction hash. Card refunds are processed through Freemius back to your card; crypto refunds go back to the sending wallet. Nothing here limits any statutory consumer rights you have where you live.</p></div>
@@ -194,34 +201,34 @@
   </section>
 
 <section class="tight">
-    <div class="wrap" style="max-width:860px">
+    <div class="wrap is-48">
       <div class="center reveal">
         <p class="kicker">Refunds, in plain words</p>
         <h2>Fair terms</h2>
       </div>
-      <div class="grid" style="margin-top:36px">
+      <div class="grid is-17">
         <div class="card reveal"><h3>Refunds</h3><p>Lifetime is delivered on payment confirmation and is a final sale. A Cloud month that has started is not refundable — but if we cannot give you working access, you get a full refund, and duplicate payments are always returned.</p></div>
         <div class="card reveal"><h3>Renewals</h3><p>Card plans renew monthly until you cancel; cancel anytime and Cloud stays active to the end of the paid month. Crypto payments cover one month at a time and never auto-renew — no surprises. A crypto Cloud key expires about a month after it is issued; to renew, pay again and email the new transaction hash.</p></div>
       </div>
-      <div class="reveal" style="margin-top:36px">
+      <div class="reveal is-17">
         <div class="faq-item">
-          <button class="faq-q">I paid by crypto — what do I send you?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Email your transaction hash and chosen plan to <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20crypto%20payment%20%E2%80%94%20%5Bplan%5D&body=Hi%2C%20I%20paid%20%5Bamount%5D%20USDT%20%28BEP20%29%20for%20Drelvox%20%5BLifetime%20/%20Cloud%20Basic%20/%20Cloud%20Power%5D.%5CnTransaction%20hash%3A%20%5CnPlease%20email%20my%20licence%20key%20to%20this%20address.">drelvosupport@gmail.com</a>. Once we confirm the payment, your licence key is emailed back to you.</p></div>
+          <button class="faq-q" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">I paid by crypto — what do I send you?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><p>Email your transaction hash and chosen plan to <a href="mailto:drelvosupport@gmail.com?subject=Drelvox%20crypto%20payment%20%E2%80%94%20%5Bplan%5D&body=Hi%2C%20I%20paid%20%5Bamount%5D%20USDT%20%28BEP20%29%20for%20Drelvox%20%5BLifetime%20/%20Cloud%20Basic%20/%20Cloud%20Power%5D.%5CnTransaction%20hash%3A%20%5CnPlease%20email%20my%20licence%20key%20to%20this%20address.">drelvosupport@gmail.com</a>. Once we confirm the payment, your licence key is emailed back to you.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">My crypto payment is confirmed — what happens next?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Your licence key is emailed to you. Paste it in Drelvox Settings and Premium unlocks — characters and connectors included.</p></div>
+          <button class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">My crypto payment is confirmed — what happens next?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><p>Your licence key is emailed to you. Paste it in Drelvox Settings and Premium unlocks — characters and connectors included.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Still stuck?<span class="arr">+</span></button>
-          <div class="faq-a"><p>Check the <a href="faq.html" style="color:var(--cyan)">FAQ</a> for product answers, the <a href="pricing.html" style="color:var(--cyan)">pricing page</a> for plans and payment options, or email us at drelvosupport@gmail.com.</p></div>
+          <button class="faq-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">Still stuck?<span class="arr">+</span></button>
+          <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><p>Check the <a class="is-36" href="faq.html">FAQ</a> for product answers, the <a class="is-36" href="pricing.html">pricing page</a> for plans and payment options, or email us at drelvosupport@gmail.com.</p></div>
         </div>
       </div>
 
-      <div class="cta-band reveal" style="margin-top:44px">
+      <div class="cta-band reveal is-8">
         <h2>Support starts with a download</h2>
-        <p class="lead center" style="margin:0 auto 6px">Install Drelvox free — and if you ever get stuck, a real human is one email away.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-28">Install Drelvox free — and if you ever get stuck, a real human is one email away.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="download.html">Download for Mac — free</a>
           <a class="btn ghost" href="faq.html">Read the FAQ</a>
         </div>
@@ -234,13 +241,13 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -249,14 +256,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -265,13 +272,11 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>

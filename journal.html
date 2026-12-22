@@ -11,7 +11,8 @@
 <meta property="og:title" content="Journal — Drelvox">
 <meta property="og:description" content="The Drelvox Journal: notes on living with an AI character, a sample Your World day, and ideas for getting more from the someone in your Mac.">
 <meta property="og:url" content="https://drelvox.netlify.app/journal.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="Journal — Drelvox">
 <meta name="twitter:description" content="The Drelvox Journal: notes on living with an AI character, a sample Your World day, and ideas for getting more from the someone in your Mac.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +36,7 @@
   }
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -40,15 +44,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -58,16 +64,16 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">The Drelvox Journal</p>
       <h1>Notes from life<br><span class="grad-text">with a someone.</span></h1>
-      <p class="lead" style="margin-top:18px">Stories, ideas and small discoveries from the team and the community — plus a clearly-labelled sample of the “Your World” preview.</p>
+      <p class="lead is-4">Stories, ideas and small discoveries from the team and the community — plus a clearly-labelled sample of the “Your World” preview.</p>
     </div>
   </section>
 
@@ -79,12 +85,12 @@
           <span class="tag">Your World · Sample</span>
           <h2>One morning,<br>three picks</h2>
           <p class="lead">This is an illustrative example of the daily Your World card. Your World is a preview today — the app itself shows no sample picks (this page is only an illustration), and personal picks built from what Drelvox remembers about <i>you</i> are still being built. The idea: two minutes, then it is done. No feed, no scroll-hole.</p>
-          <p style="color:var(--muted);margin-top:14px;font-size:15px">There are no affiliate links and no sponsored picks in Drelvox today. If a paid pick ever appears, it will be labelled “Sponsored” right on the pick — openly.</p>
+          <p class="is-60">There are no affiliate links and no sponsored picks in Drelvox today. If a paid pick ever appears, it will be labelled “Sponsored” right on the pick — openly.</p>
         </div>
         <div class="reveal d1">
-          <div class="pick"><span class="n">1</span><div><h3 style="font-size:16.5px">A folding desk lamp that finally gets colour right</h3><p>You have been fixing your desk lighting for weeks. This review tests the lamp against the two you shortlisted.</p></div></div>
-          <div class="pick"><span class="n">2</span><div><h3 style="font-size:16.5px">Why your Mac fans roar at 4pm every day</h3><p>A short, clear explainer on the background process behind it — and the two settings that calm it down.</p></div></div>
-          <div class="pick"><span class="n">3</span><div><h3 style="font-size:16.5px">Trail shoes, back in your size <span class="sponsored">· Sample pick</span></h3><p>An example of the kind of find Your World is being built to leave you.</p></div></div>
+          <div class="pick"><span class="n">1</span><div><h3 class="is-46">A folding desk lamp that finally gets colour right</h3><p>You have been fixing your desk lighting for weeks. This review tests the lamp against the two you shortlisted.</p></div></div>
+          <div class="pick"><span class="n">2</span><div><h3 class="is-46">Why your Mac fans roar at 4pm every day</h3><p>A short, clear explainer on the background process behind it — and the two settings that calm it down.</p></div></div>
+          <div class="pick"><span class="n">3</span><div><h3 class="is-46">Trail shoes, back in your size <span class="sponsored">· Sample pick</span></h3><p>An example of the kind of find Your World is being built to leave you.</p></div></div>
         </div>
       </div>
     </div>
@@ -103,30 +109,30 @@
         <p class="kicker">From the journal</p>
         <h2>Reading for the curious</h2>
       </div>
-      <div class="grid g3" style="margin-top:44px">
+      <div class="grid g3 is-8">
         <article class="post reveal">
           <p class="meta">Connectors · 5 min read</p>
-          <h3><a href="connectors-in-drelvox.html" style="color:inherit;text-decoration:none">Connectors in Drelvox</a></h3>
-          <p>Your Google services (read-only), your own AI keys, a one-click connector directory, and the whole MCP Registry — how Drelvox plugs into your world as a Premium feature, and why a connector only counts when it really connects.</p>
-          <p style="margin-top:12px"><a href="connectors-in-drelvox.html">Read the story →</a></p>
+          <h3><a class="is-61" href="connectors-in-drelvox.html">Connectors in Drelvox</a></h3>
+          <p>Your Google services (read-only, coming soon), your own AI keys, a one-click connector directory, and the whole MCP Registry — how Drelvox plugs into your world as a Premium feature, and why a connector only counts when it really connects.</p>
+          <p class="is-27"><a href="connectors-in-drelvox.html">How connectors work in Drelvox →</a></p>
         </article>
         <article class="post reveal">
           <p class="meta">Getting started · 4 min read</p>
-          <h3><a href="what-is-drelvox.html" style="color:inherit;text-decoration:none">What is Drelvox?</a></h3>
+          <h3><a class="is-61" href="what-is-drelvox.html">What is Drelvox?</a></h3>
           <p>The short, honest answer: Drelvox is an AI desktop assistant for Mac — a character of living light who talks with you in a real voice, remembers you, and helps with everyday Mac tasks.</p>
-          <p style="margin-top:12px"><a href="what-is-drelvox.html">Read the story →</a></p>
+          <p class="is-27"><a href="what-is-drelvox.html">What is Drelvox? Read the explanation →</a></p>
         </article>
         <article class="post reveal d1">
           <p class="meta">Privacy · 4 min read</p>
-          <h3><a href="why-drelvox-lives-on-your-mac.html" style="color:inherit;text-decoration:none">Why Drelvox lives on your Mac</a></h3>
+          <h3><a class="is-61" href="why-drelvox-lives-on-your-mac.html">Why Drelvox lives on your Mac</a></h3>
           <p>Memory on your own machine, a camera that stays off until you say so, and data that is never sold. Why a memory database on your Mac is a design, not a slogan — and what Cloud replies do send.</p>
-          <p style="margin-top:12px"><a href="why-drelvox-lives-on-your-mac.html">Read the story →</a></p>
+          <p class="is-27"><a href="why-drelvox-lives-on-your-mac.html">Why Drelvox lives on your Mac →</a></p>
         </article>
         <article class="post reveal d2">
           <p class="meta">Characters · 5 min read</p>
-          <h3><a href="meet-the-beings.html" style="color:inherit;text-decoration:none">Meet the beings of Drelvox</a></h3>
+          <h3><a class="is-61" href="meet-the-beings.html">Meet the beings of Drelvox</a></h3>
           <p>Six characters of living light — Aurel, Nova, Astra, Orin, Flint and Selene — each formed of thousands of particles, each with a personality and a voice of its own.</p>
-          <p style="margin-top:12px"><a href="meet-the-beings.html">Read the story →</a></p>
+          <p class="is-27"><a href="meet-the-beings.html">Meet the six beings of Drelvox →</a></p>
         </article>
         <article class="post reveal">
           <p class="meta">Getting started · 4 min read</p>
@@ -172,8 +178,8 @@
     <div class="wrap">
       <div class="cta-band reveal">
         <h2>Want to see<br><span class="grad-text">the preview?</span></h2>
-        <p class="lead center" style="margin:0 auto 6px">Your World is still a preview — the app shows no picks today, and personal picks are still being built.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-28">Your World is still a preview — the app shows no picks today, and personal picks are still being built.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="download.html">Download Drelvox free</a>
         </div>
       </div>
@@ -185,13 +191,13 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -200,14 +206,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -216,13 +222,11 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>

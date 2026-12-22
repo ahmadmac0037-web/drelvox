@@ -58,29 +58,8 @@
     } catch (e) { /* counting must never break buying */ }
   }
 
-  var style = document.createElement("style");
-  style.textContent =
-    ".dx-chooser{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}" +
-    ".dx-chooser[hidden]{display:none}" +
-    ".dx-card{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#0a0f22;border:1px solid rgba(148,178,255,.22);border-radius:20px;padding:26px 24px;color:#eef2fb;box-shadow:0 24px 70px rgba(0,0,0,.55)}" +
-    ".dx-card h2{font-size:21px;line-height:1.3;margin:0 36px 4px 0}" +
-    ".dx-sub{color:#9dabc4;font-size:14.5px;margin:0 0 18px}" +
-    ".dx-close{float:right;background:none;border:1px solid rgba(148,178,255,.25);color:#eef2fb;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}" +
-    ".dx-method{display:block;width:100%;text-align:left;background:rgba(255,255,255,.045);border:1px solid rgba(148,178,255,.18);border-radius:14px;padding:15px 16px;margin:0 0 12px;color:#eef2fb;cursor:pointer;font:inherit;text-decoration:none}" +
-    ".dx-method:hover{border-color:rgba(56,225,255,.55)}" +
-    ".dx-method b{display:block;font-size:16px}" +
-    ".dx-method span{display:block;color:#9dabc4;font-size:13.5px;margin-top:2px}" +
-    ".dx-method.dx-soon{opacity:.55;cursor:default}" +
-    ".dx-method.dx-soon:hover{border-color:rgba(148,178,255,.18)}" +
-    ".dx-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#38e1ff;border:1px solid rgba(56,225,255,.45);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}" +
-    ".dx-crypto{border:1px solid rgba(148,178,255,.18);border-radius:14px;padding:15px 16px;margin:0 0 12px;background:rgba(255,255,255,.03)}" +
-    ".dx-crypto p{font-size:14px;color:#c6d2ea;margin:0 0 10px}" +
-    ".dx-warn{color:#fbbf24!important;font-weight:600}" +
-    ".dx-addr{display:flex;gap:8px;align-items:stretch}" +
-    ".dx-addr code{flex:1;word-break:break-all;background:rgba(0,0,0,.35);border:1px solid rgba(148,178,255,.18);border-radius:10px;padding:10px;font-size:12.5px}" +
-    ".dx-copy{background:linear-gradient(92deg,#38e1ff,#8b5cf6);border:0;color:#fff;font-weight:700;border-radius:10px;padding:0 16px;cursor:pointer;font:inherit}" +
-    ".dx-mail{color:#38e1ff;text-decoration:underline}";
-  document.head.appendChild(style);
+  /* Chooser styles live in style.css (.dx-*) — a runtime-injected
+     <style> element would be blocked by CSP style-src 'self'. */
 
   var overlay = document.createElement("div");
   overlay.className = "dx-chooser";
@@ -122,11 +101,12 @@
           "<p>Send exactly <b>" + plan.usdt + " USDT</b> to this address:</p>" +
           '<div class="dx-addr"><code>' + CRYPTO_ADDRESS + "</code>" +
           '<button class="dx-copy" type="button">Copy</button></div>' +
-          '<p class="dx-warn" style="margin-top:10px">BNB Smart Chain (BEP20) network only — sending on any other network will lose the payment.</p>' +
+          '<p class="dx-warn">BNB Smart Chain (BEP20) network only — sending on any other network will lose the payment.</p>' +
           "<p>After paying, email your transaction hash and plan to " +
           '<a class="dx-mail" href="' + mailto + '">' + SUPPORT_EMAIL + "</a>" +
           " and your licence key will be emailed to you once the payment is confirmed. One transaction hash activates one licence, once. Underpaid? Email us — top up within 7 days or ask for a refund minus the network fee. Crypto Cloud covers about 31 days from key issue and never auto-renews.</p>" +
         "</div>" +
+        '<p class="dx-sub"><a class="dx-mail" href="after-checkout.html">Already paid, or closed checkout without finishing?</a></p>' +
         '<div class="dx-method dx-soon" aria-disabled="true">' +
           "<b>JazzCash / EasyPaisa" + '<span class="dx-badge">Coming soon</span></b>' +
           "<span>Local payment for Pakistan is on its way.</span>" +

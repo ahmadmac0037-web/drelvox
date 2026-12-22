@@ -1,0 +1,43 @@
+/* Admin styles — extracted from inline <style> for CSP
+   style-src without unsafe-inline (2026-12-22 staging).
+   #app display:none was the one inline style attribute;
+   admin.js toggles it via CSSOM, which still wins. */
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:20px}
+h1{font-size:22px}h2{font-size:17px;margin-top:28px}
+.card{background:#151c33;border:1px solid #26325c;border-radius:12px;padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.num{font-size:26px;font-weight:700}.lbl{opacity:.75;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 8px;border-bottom:1px solid #26325c;text-align:left;word-break:break-word}
+input,select,textarea,button{padding:9px;border-radius:8px;border:1px solid #33427a;background:#0e1530;color:#e8ecf8;margin:3px}
+button{background:#2b4acb;cursor:pointer;border:0}button.ghost{background:#26325c}
+.note{opacity:.8;font-size:13px}.err{color:#ff9a9a}.ok{color:#9affc4}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:#0b1220;color:#38e1ff;padding:10px 16px;border:1px solid #38e1ff;border-radius:10px;font-weight:600}.skip-link:focus{top:12px}
+#app{display:none}
+
+form{margin:0}button:disabled{opacity:.55;cursor:wait}
+
+/* responsive/mobile bundle 2026-12-22 (staging) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){
+  body{padding:14px}
+  input,select,textarea,button{font-size:16px;min-height:44px;max-width:100%}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  td,th{white-space:nowrap}
+}
+
+.noscript-note{border:1px solid rgba(56,225,255,.4);border-radius:14px;padding:16px 20px;margin:18px auto;max-width:720px;font-size:15.5px;line-height:1.6}
+.noscript-note a{color:#38e1ff}
+
+/* print (2026-12-22 staging): dark admin on paper, tables intact */
+@media print{
+@page{margin:12mm}
+body{background:#fff!important;color:#111;padding:0;font-size:10.5pt}
+*{color:#111!important;background:transparent!important;box-shadow:none!important;
+  border-color:#bbb!important}
+.skip-link,button{display:none!important}
+table{display:table;overflow:visible}
+td,th{white-space:normal}
+thead{display:table-header-group}
+tr,.card{break-inside:avoid}
+}

@@ -4,28 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Drelvox Web App — Chat in your browser</title>
-<meta name="description" content="Use Drelvox in your browser: chat with Drelvox Cloud, voice input where your browser supports it, research mode with real citations, Urdu, Roman Urdu and English.">
+<meta name="description" content="Use Drelvox in your browser: chat with Drelvox Cloud, voice input, research mode with real citations, Urdu, Roman Urdu and English.">
 <meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://drelvox.netlify.app/app.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Drelvox">
+<meta property="og:title" content="Drelvox Web App — Chat in your browser">
+<meta property="og:description" content="Use Drelvox in your browser: chat with Drelvox Cloud, voice input, research mode with real citations, Urdu, Roman Urdu and English.">
+<meta property="og:url" content="https://drelvox.netlify.app/app.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Drelvox Web App — Chat in your browser">
+<meta name="twitter:description" content="Use Drelvox in your browser: chat with Drelvox Cloud, voice input, research mode with real citations, Urdu, Roman Urdu and English.">
+<meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
+
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Drelvox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
   <!-- ================= sidebar ================= -->
   <aside class="sidebar" id="sidebar" aria-label="Conversations">
     <div class="side-head">
-      <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="28" height="28">DREL<em>VOX</em></a>
+      <a class="logo" href="index.html"><img src="assets/logo-60.webp" alt="" width="28" height="28">DREL<em>VOX</em></a>
       <button type="button" class="icon-btn only-mobile" id="close-sidebar" aria-label="Close conversations">✕</button>
     </div>
     <button type="button" class="btn-primary" id="new-chat">+ New conversation</button>
     <label class="search-box">
       <span class="sr-only">Search conversations</span>
-      <input type="search" id="search" placeholder="Search conversations…" autocomplete="off">
+      <input type="search" id="search" dir="auto" name="search" placeholder="Search conversations…" autocomplete="off" enterkeyhint="search" maxlength="200" aria-label="Search conversations">
     </label>
     <nav class="conv-list" id="conv-list" aria-label="Conversation history"></nav>
-    <p class="side-note" id="history-note">History is saved only in this browser (localStorage). It is not uploaded.</p>
+    <p class="side-note" id="history-note">History is stored only in this browser. To answer, your message and the recent conversation are sent to Drelvox Cloud.</p>
     <div class="side-foot">
       <a href="account.html" id="account-link">Sign in</a>
       <a href="admin.html" title="Owner admin — sign-in protected">Admin</a>
@@ -36,11 +61,12 @@
   <div class="scrim" id="scrim" hidden></div>
 
   <!-- ================= main ================= -->
-  <main class="main">
+  <main id="main" tabindex="-1" class="main">
+<noscript><p class="noscript-note">The Drelvox web app needs JavaScript to chat. Please enable JavaScript, or <a href="download.html">download Drelvox for Mac or Android</a>.</p></noscript>
     <header class="topbar">
       <button type="button" class="icon-btn only-mobile" id="open-sidebar" aria-label="Open conversations">☰</button>
       <div class="title-wrap">
-        <h1 id="conv-title">Drelvox</h1>
+        <h1 id="conv-title" dir="auto">Drelvox</h1>
         <p class="status" id="model-status" role="status">Drelvox Cloud · checking connection…</p>
       </div>
       <div class="top-actions">
@@ -58,12 +84,12 @@
         </label>
         <span class="hint" id="voice-hint"></span>
       </div>
-      <form class="composer" id="composer">
-        <button type="button" class="icon-btn mic" id="mic-btn" aria-label="Voice input" title="Voice input">🎙️</button>
+      <form method="post" class="composer" id="composer">
+        <button type="button" class="icon-btn mic" id="mic-btn" aria-label="Voice input" aria-pressed="false" title="Voice input">🎙️</button>
         <label class="sr-only" for="input">Message Drelvox</label>
-        <textarea id="input" rows="1" placeholder="Message Drelvox…  (Enter to send, Shift+Enter for a new line)"></textarea>
+        <textarea id="input" name="message" rows="1" enterkeyhint="send" aria-describedby="fineprint" placeholder="Message Drelvox…  (Enter to send, Shift+Enter for a new line)"></textarea>
         <button type="button" class="chip danger" id="stop-btn" hidden>Stop</button>
-        <button type="submit" class="btn-primary send" id="send-btn">Send</button>
+        <button type="submit" class="btn-primary send" id="send-btn" disabled>Send</button>
       </form>
       <p class="fineprint" id="fineprint">Free plan: 30 messages a day on Drelvox Cloud. Replies come from the real Drelvox Cloud endpoint — if it cannot answer, you will see the real error, never a made-up reply.</p>
     </div>
@@ -79,7 +105,7 @@
     </div>
 
     <label class="field">Reply language
-      <select id="set-language">
+      <select id="set-language" name="language">
         <option value="en">English</option>
         <option value="roman">Roman Urdu (Pakistani)</option>
         <option value="ur">اردو (Urdu script, RTL)</option>
@@ -92,15 +118,20 @@
       <span id="voice-rate-label">1.0×</span>
     </label>
     <label class="field">Browser voice
-      <select id="set-voice"></select>
+      <select id="set-voice" name="voice"></select>
     </label>
     <p class="note" id="voice-note">Checking the voices installed in this browser…</p>
+    <p class="note">Characters live in the Mac/Android app — Aurel is free, the other beings are Premium there. The browser chat has no character picker, and no character unlock applies here.</p>
+    <div class="row">
+      <button type="button" class="chip" id="reset-settings">Reset settings to defaults</button>
+    </div>
+    <p class="note" id="settings-msg" role="status"></p>
 
     <hr>
     <h3>Licence key (optional)</h3>
     <p class="note">Signed-in account purchases and a manual <code>DRELVO-</code> key work here. Freemius keys activate in the Mac/Android app; signing in above also carries your Cloud plan when it is linked to your account.</p>
     <label class="field">Manual licence key
-      <input type="text" id="set-licence" placeholder="DRELVO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      <input type="password" id="set-licence" name="licence" placeholder="DRELVO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="128" aria-describedby="licence-msg">
     </label>
     <div class="row">
       <button type="button" class="chip" id="verify-licence">Verify &amp; save</button>
@@ -111,11 +142,16 @@
     <hr>
     <h3>Keyboard</h3>
     <p class="note">Enter — send · Shift+Enter — new line · Ctrl/⌘+K — new conversation · Esc — close panels</p>
-    <p class="note">Conversations and settings stay in this browser only. Clearing browser site data deletes them.</p>
+    <hr>
+    <h3>Your data in this browser</h3>
+    <p class="note">Conversations, settings and a saved licence key stay in this browser only. Signing out does not delete them — on a shared computer, delete them here. Clearing browser site data also deletes them.</p>
+    <div class="row">
+      <button type="button" class="chip danger" id="delete-all-convs">Delete all conversations</button>
+    </div>
+    <p class="note" id="data-msg" role="status"></p>
   </div>
 </div>
-
-<script src="auth-config.js"></script>
-<script src="app.js"></script>
+<script src="urdu-frontend.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

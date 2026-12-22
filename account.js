@@ -64,10 +64,17 @@
     options = options || {};
     var headers = { "apikey": cfg.anonKey, "Content-Type": "application/json" };
     if (options.token) headers["Authorization"] = "Bearer " + options.token;
+    var signal;
+    if (typeof AbortController !== "undefined") {
+      var controller = new AbortController();
+      signal = controller.signal;
+      setTimeout(function () { controller.abort(); }, 15000);
+    }
     return fetch(cfg.url + path, {
       method: options.method || "GET",
       headers: headers,
-      body: options.body ? JSON.stringify(options.body) : undefined
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      signal: signal
     }).then(function (resp) {
       return resp.text().then(function (text) {
         var data = {};
@@ -100,12 +107,29 @@
     el.textContent = text || "";
     el.classList.toggle("ok", !!ok);
   }
+  var busyForms = {};
   function setBusy(formId, busy) {
     var form = $(formId);
     if (!form) return;
-    form.querySelectorAll("button").forEach(function (b) {
+    busyForms[formId] = !!busy;
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+    // Inputs too: editing mid-request (or pressing Enter again)
+    // must not queue a second, different submission.
+    form.querySelectorAll("button, input").forEach(function (b) {
       b.disabled = !!busy;
     });
+  }
+  function fail(msgId, fieldId, text) {
+    setMsg(msgId, text);
+    var field = $(fieldId);
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+      field.addEventListener("input", function clearInvalid() {
+        field.removeAttribute("aria-invalid");
+        field.removeEventListener("input", clearInvalid);
+      });
+    }
   }
   function validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -118,8 +142,9 @@
     (rows || []).forEach(function (row) {
       var starts = row.starts_at ? Date.parse(row.starts_at) / 1000 : null;
       var expires = row.expires_at ? Date.parse(row.expires_at) / 1000 : null;
-      if (starts !== null && !isNaN(starts) && starts > now) return;
-      if (expires !== null && !isNaN(expires) && now >= expires) return;
+      // Invalid dates never count as owned (server agrees).
+      if (starts !== null && (isNaN(starts) || starts > now)) return;
+      if (expires !== null && (isNaN(expires) || now >= expires)) return;
       if (row.kind === "lifetime") lifetime = true;
       else if (row.kind === "cloud_basic") basic = true;
       else if (row.kind === "cloud_power") power = true;
@@ -221,8 +246,9 @@
     e.preventDefault();
     var email = $("si-email").value.trim();
     var password = $("si-password").value;
-    if (!validEmail(email)) { setMsg("signin-msg", "Enter a valid email address."); return; }
-    if (!password) { setMsg("signin-msg", "Enter your password."); return; }
+    if (busyForms["signin-form"]) return;
+    if (!validEmail(email)) { fail("signin-msg", "si-email", "Enter a valid email address."); return; }
+    if (!password) { fail("signin-msg", "si-password", "Enter your password."); return; }
     setMsg("signin-msg", "Signing you in…", true); setBusy("signin-form", true);
     api("/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -247,10 +273,14 @@
     var email = $("su-email").value.trim();
     var phone = $("su-phone").value.trim();
     var password = $("su-password").value;
-    if (!name) { setMsg("signup-msg", "Enter your name."); return; }
-    if (!validEmail(email)) { setMsg("signup-msg", "Enter a valid email address."); return; }
+    if (busyForms["signup-form"]) return;
+    if (!name) { fail("signup-msg", "su-name", "Enter your name."); return; }
+    if (!validEmail(email)) { fail("signup-msg", "su-email", "Enter a valid email address."); return; }
+    if (phone && (!/^[+()\-.\s\d]+$/.test(phone) || phone.replace(/\D/g, "").length < 7)) {
+      fail("signup-msg", "su-phone", "Enter a valid phone number, or leave it blank."); return;
+    }
     if (password.length < 6) {
-      setMsg("signup-msg", "Choose a password of at least 6 characters.");
+      fail("signup-msg", "su-password", "Choose a password of at least 6 characters.");
       return;
     }
     setMsg("signup-msg", "Creating your account…", true); setBusy("signup-form", true);
@@ -265,9 +295,14 @@
         // No session came back: email confirmation is on (or the
         // email already has an account — the backend answers the
         // same way on purpose, and so do we).
+        // Neutral on purpose: the backend answers the same way
+        // for a new email and an existing account, so claiming
+        // "account created / email sent" would not always be true.
+        $("su-password").value = "";
         setMsg("signup-msg",
-          "Account created — we've sent a confirmation email to " + email +
-          ". Tap the link in it to confirm your account, then sign in.", true);
+          "If " + email + " can be registered, a confirmation email " +
+          "is on its way — tap the link in it, then sign in. Already " +
+          "have an account? Sign in, or use Forgot password.", true);
       } else {
         setMsg("signup-msg",
           errorText(res.data, "Sign-up failed. Please try again."));
@@ -281,16 +316,24 @@
   function onReset(e) {
     e.preventDefault();
     var email = $("rs-email").value.trim();
-    if (!validEmail(email)) { setMsg("reset-msg", "Enter a valid email address."); return; }
+    if (busyForms["reset-form"]) return;
+    if (!validEmail(email)) { fail("reset-msg", "rs-email", "Enter a valid email address."); return; }
     setMsg("reset-msg", "Sending…", true); setBusy("reset-form", true);
     api("/auth/v1/recover?redirect_to=" + encodeURIComponent(accountPageUrl()), {
       method: "POST",
       body: { email: email }
-    }).then(function () {
+    }).then(function (res) {
       setBusy("reset-form", false);
-      // Whatever the backend answered, the words stay the same:
-      // this form never reveals whether an account exists.
-      setMsg("reset-msg", NEUTRAL_RESET, true);
+      // A server/rate-limit failure is reported as a failure —
+      // claiming a link is on its way would be a fake success.
+      // Neither message reveals whether an account exists.
+      if (res.status === 429) {
+        setMsg("reset-msg", "Too many reset requests — wait a few minutes and try again.");
+      } else if (res.status >= 500) {
+        setMsg("reset-msg", "The account service could not send a reset link just now — try again in a moment.");
+      } else {
+        setMsg("reset-msg", NEUTRAL_RESET, true);
+      }
     }).catch(function () {
       setBusy("reset-form", false);
       setMsg("reset-msg", "Could not reach the account service — check your connection.");
@@ -300,14 +343,15 @@
   var pendingRecovery = null;
   function onNewPassword(e) {
     e.preventDefault();
+    if (busyForms["newpass-form"]) return;
     var password = $("np-password").value;
     var confirm = $("np-confirm").value;
     if (password.length < 6) {
-      setMsg("newpass-msg", "Choose a password of at least 6 characters.");
+      fail("newpass-msg", "np-password", "Choose a password of at least 6 characters.");
       return;
     }
     if (password !== confirm) {
-      setMsg("newpass-msg", "The two passwords don't match.");
+      fail("newpass-msg", "np-confirm", "The two passwords don't match.");
       return;
     }
     if (!pendingRecovery) {
@@ -323,6 +367,7 @@
       setBusy("newpass-form", false);
       if (res.status === 200) {
         pendingRecovery = null;
+        $("np-password").value = ""; $("np-confirm").value = "";
         showPanel("signin");
         setMsg("signin-msg",
           "Your password has been updated — sign in with it now.", true);
@@ -382,11 +427,17 @@
     $("signout-btn").addEventListener("click", onSignOut);
     $("forgot-link").addEventListener("click", function () {
       $("rs-email").value = $("si-email").value;
-      showPanel("reset");
+      showPanel("reset"); $("rs-email").focus();
     });
-    $("show-signup").addEventListener("click", function () { showPanel("signup"); });
-    $("show-signin").addEventListener("click", function () { showPanel("signin"); });
-    $("reset-back").addEventListener("click", function () { showPanel("signin"); });
+    $("show-signup").addEventListener("click", function () {
+      showPanel("signup"); $("su-name").focus();
+    });
+    $("show-signin").addEventListener("click", function () {
+      showPanel("signin"); $("si-email").focus();
+    });
+    $("reset-back").addEventListener("click", function () {
+      showPanel("signin"); $("si-email").focus();
+    });
 
     var landed = consumeHash();
     if (landed && landed.error_description) {

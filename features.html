@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Features — Drelvox, the AI Desktop Assistant for Mac</title>
-<meta name="description" content="Drelvox is the AI desktop assistant for Mac. Everything it does: real voice conversation, long-term memory you control, characters you create, tap-to-talk and hands-free voice, everyday Mac help, and Your World daily picks.">
+<meta name="description" content="Drelvox is the AI desktop assistant for Mac: real voice conversation, long-term memory you control, characters you create, and everyday Mac help.">
 <link rel="canonical" href="https://drelvox.netlify.app/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drelvox">
 <meta property="og:title" content="Features — Drelvox, the AI Desktop Assistant for Mac">
 <meta property="og:description" content="Drelvox is the AI desktop assistant for Mac. Everything it does: real voice conversation, long-term memory you control, characters you create, tap-to-talk and hands-free voice, everyday Mac help, and Your World daily picks.">
 <meta property="og:url" content="https://drelvox.netlify.app/features.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="Features — Drelvox, the AI Desktop Assistant for Mac">
 <meta name="twitter:description" content="Drelvox is the AI desktop assistant for Mac. Everything it does: real voice conversation, long-term memory you control, characters you create, tap-to-talk and hands-free voice, everyday Mac help, and Your World daily picks.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +36,7 @@
   }
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -40,15 +44,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html" class="active">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -58,16 +64,16 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">Features</p>
       <h1>One character.<br><span class="grad-text">A whole inner life.</span></h1>
-      <p class="lead" style="margin-top:18px">Drelvox is not a list of tools bolted onto a chatbot. Every feature exists to make the character feel real — and genuinely useful.</p>
+      <p class="lead is-4">Drelvox is not a list of tools bolted onto a chatbot. Every feature exists to make the character feel real — and genuinely useful.</p>
     </div>
   </section>
 
@@ -85,9 +91,9 @@
             <li><span><b>The Best Friend</b> — warm, funny, remembers everything, teases gently.</span></li>
             <li><span><b>Custom creation</b> — name, personality traits, speaking style, voice and look, all yours to define on your Mac.</span></li>
           </ul>
-          <div style="margin-top:24px"><a class="btn ghost small" href="characters.html">Meet the six beings →</a></div>
+          <div class="is-37"><a class="btn ghost small" href="characters.html">Meet the six beings →</a></div>
         </div>
-        <div class="grid reveal d1" style="gap:16px">
+        <div class="grid reveal d1 is-38">
           <div class="card"><h3>🎭 Male or female voices</h3><p>Each character speaks in its own natural voice. Switch voices any time — the personality and memory stay the same person.</p></div>
           <div class="card"><h3>🎨 A look to match</h3><p>Characters have a visual presence in the app — a living core that reacts as Drelvox listens, thinks and speaks.</p></div>
           <div class="card"><h3>🌐 A language per character</h3><p>English, Urdu or Hindi at launch. Your mentor can speak English while your best friend speaks Urdu — your call.</p></div>
@@ -100,7 +106,7 @@
   <section class="tight">
     <div class="wrap">
       <div class="split">
-        <div class="reveal" style="order:2">
+        <div class="reveal is-39">
           <span class="tag violet">Memory</span>
           <h2>It remembers —<br>and you stay in charge</h2>
           <p class="lead">Drelvox's memory is what turns small talk into useful context. It keeps the facts of your life and the episodes that matter, then recalls them at the right moment — not randomly, but when they are relevant.</p>
@@ -111,12 +117,12 @@
             <li><span><b>Correct &amp; forget</b> — fix a wrong detail, or erase one completely. Gone means gone.</span></li>
           </ul>
         </div>
-        <div class="reveal d1" style="order:1">
+        <div class="reveal d1 is-40">
           <div class="chat">
             <div class="who"><span class="mini-orb"></span><span><b>Drelvox</b><span>Mentor · memory on</span></span></div>
-            <div class="msg zu" style="animation-delay:.2s">Big day today — your interview is at 11. You told me last week you wanted to revise the portfolio questions. Want ten minutes of practice?</div>
-            <div class="msg me" style="animation-delay:1.4s">You remembered that?</div>
-            <div class="msg zu" style="animation-delay:2.4s">Of course. It mattered to you, so it matters to me. Coffee first, then we practice.</div>
+            <div class="msg zu is-41">Big day today — your interview is at 11. You told me last week you wanted to revise the portfolio questions. Want ten minutes of practice?</div>
+            <div class="msg me is-42">You remembered that?</div>
+            <div class="msg zu is-43">Of course. It mattered to you, so it matters to me. Coffee first, then we practice.</div>
           </div>
         </div>
       </div>
@@ -131,11 +137,11 @@
         <h2>Talk like you would<br>to someone in the room</h2>
         <p class="lead">Voice is Drelvox's first language. Type when you prefer — but speaking is where the character comes alive.</p>
       </div>
-      <div class="grid g3" style="margin-top:44px">
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="--d:.05s" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path style="--d:.25s" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path style="--d:.45s" d="M12 17.5V21"/><path class="pulse" style="--d:.6s" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>Natural conversation</h3><p>Speak in full sentences, interrupt, hesitate, change direction. Drelvox listens the way people listen — and answers out loud, with warmth and timing.</p></div>
-        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect style="--d:.05s" x="4" y="4" width="16" height="16" rx="4.5"/><path style="--d:.25s" d="M12 16.2v-6.4"/><path style="--d:.45s" d="M9 12.2l3-3.2 3 3.2"/></svg></div><h3>Tap to talk</h3><p>Tap the mic and speak; Drelvox listens, then answers out loud. No holding a key down, no window-switching.</p></div>
-        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect style="--d:.05s" x="3" y="8.8" width="18" height="6.6" rx="3.3"/><circle style="--d:.3s" cx="7.6" cy="12.1" r="1.1" fill="currentColor"/><path style="--d:.45s" d="M11.2 12.1h5.6"/></svg></div><h3>The desktop companion</h3><p>Switch it on in Settings and your being floats on your desktop, outside the app window, until you switch it off.</p></div>
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="--d:.05s" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path style="--d:.25s" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path style="--d:.45s" d="M12 17.5V21"/></svg></div><h3>Call Drelvox by name</h3><p>With hands-free mode on, say your character's name — “Aurel” — and Drelvox wakes, forms and listens on its own. Hands-free keeps the microphone listening while it is on; switch it off and Drelvox only listens when you tap the mic.</p></div>
+      <div class="grid g3 is-8">
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="is-9" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path class="is-10" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path class="is-11" d="M12 17.5V21"/><path class="pulse is-14" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>Natural conversation</h3><p>Speak in full sentences, interrupt, hesitate, change direction. Drelvox listens the way people listen — and answers out loud, with warmth and timing.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="is-9" x="4" y="4" width="16" height="16" rx="4.5"/><path class="is-10" d="M12 16.2v-6.4"/><path class="is-11" d="M9 12.2l3-3.2 3 3.2"/></svg></div><h3>Tap to talk</h3><p>Tap the mic and speak; Drelvox listens, then answers out loud. No holding a key down, no window-switching.</p></div>
+        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="is-9" x="3" y="8.8" width="18" height="6.6" rx="3.3"/><circle class="is-13" cx="7.6" cy="12.1" r="1.1" fill="currentColor"/><path class="is-11" d="M11.2 12.1h5.6"/></svg></div><h3>The desktop companion</h3><p>Switch it on in Settings and your being floats on your desktop, outside the app window, until you switch it off.</p></div>
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="is-9" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path class="is-10" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path class="is-11" d="M12 17.5V21"/></svg></div><h3>Call Drelvox by name</h3><p>With hands-free mode on, say your character's name — “Aurel” — and Drelvox wakes, forms and listens on its own. Hands-free keeps the microphone listening while it is on; switch it off and Drelvox only listens when you tap the mic.</p></div>
       </div>
     </div>
   </section>
@@ -157,7 +163,7 @@
             <li><span><b>Window wrangling</b> — tidy, arrange and manage a cluttered desktop.</span></li>
           </ul>
         </div>
-        <div class="grid reveal d1" style="gap:16px">
+        <div class="grid reveal d1 is-38">
           <div class="card"><h3>🛡️ Ask-first, always</h3><p>Deleting, changing or sending anything important? Drelvox stops and asks. Risky actions are permission-gated: Drelvox stops and asks before deleting, changing or sending anything important.</p></div>
           <div class="card"><h3>🧩 Everyday asks</h3><p>“Open Safari.” “Remind me in ten minutes.” “What is eating my storage?” One clear ask at a time, done for real — and reminders actually follow up when they are due.</p></div>
           <div class="card"><h3>📋 Clipboard help</h3><p>Ask Drelvox what is on your clipboard right now, or have it copy text for you — current clipboard only, no hidden history.</p></div>
@@ -174,42 +180,42 @@
         <h2>Your services. Your engines.<br>One character.</h2>
         <p class="lead">Drelvox connects to the tools and AI you already have — with your own accounts and your own keys, which never leave your Mac. Connectors are a Premium feature — included with Lifetime and every Cloud plan.</p>
       </div>
-      <div class="grid g3" style="margin-top:44px">
-        <div class="card reveal"><h3>🔑 Your accounts, your keys</h3><p>Google services connect with your own sign-in, read-only. AI engines run on your own API keys, stored only on your Mac — Drelvox adds no markup and sets no limits.</p></div>
+      <div class="grid g3 is-8">
+        <div class="card reveal"><h3>🔑 Your accounts, your keys</h3><p>Google services will connect with your own sign-in, read-only (coming soon). AI engines run on your own API keys, stored only on your Mac — Drelvox adds no markup and sets no limits.</p></div>
         <div class="card reveal d1"><h3>🖱️ One-click directory</h3><p>Ready-made connectors add in one click — and a connector is only listed after the service has actually answered Drelvox's handshake. Nothing here is decoration.</p></div>
         <div class="card reveal d2"><h3>🌐 The whole MCP Registry</h3><p>Drelvox speaks MCP, the open standard behind today's connector directories — search the official registry of 6,100+ published servers from inside the app and add any of them.</p></div>
       </div>
-      <div class="conn-grid" style="margin-top:48px">
+      <div class="conn-grid is-44">
         <div class="conn-card reveal">
           <span class="conn-logo"><i class="lg-img lg-omniroute" role="img" aria-label="OmniRoute logo"></i></span>
           <div><h3>OmniRoute</h3><p class="conn-cat">AI gateway · your own install</p><p>One endpoint in front of hundreds of AI providers and 1,400+ models. Point Drelvox at your own OmniRoute and choose any model it serves.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/anthropic.svg" alt="Claude logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/anthropic.svg" alt="Claude logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Claude</h3><p class="conn-cat">AI engine · your own key</p><p>Anthropic&#x27;s Claude models, thinking with your own Anthropic API key — stored only on your Mac.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/gmail.svg" alt="Gmail logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/gmail.svg" alt="Gmail logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Gmail</h3><p class="conn-cat">Google service · read-only · coming soon</p><p>Coming soon: search and read your email with your own Google sign-in. Google sign-in is not switched on in the current build yet.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/googledrive.svg" alt="Google Drive logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/googledrive.svg" alt="Google Drive logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Google Drive</h3><p class="conn-cat">Google service · read-only · coming soon</p><p>Coming soon: find your files by name, metadata only. Google sign-in is not switched on in the current build yet.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/googlecalendar.svg" alt="Google Calendar logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/googlecalendar.svg" alt="Google Calendar logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Google Calendar</h3><p class="conn-cat">Google service · read-only · coming soon</p><p>Coming soon: see your upcoming events. Google sign-in is not switched on in the current build yet.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/googlegemini.svg" alt="Google Gemini logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/googlegemini.svg" alt="Google Gemini logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Google Gemini</h3><p class="conn-cat">AI engine · your own key</p><p>Google&#x27;s models — Drelvox&#x27;s original engine, with your own Gemini key.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/openai.svg" alt="OpenAI (ChatGPT) logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/openai.svg" alt="OpenAI (ChatGPT) logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>OpenAI (ChatGPT)</h3><p class="conn-cat">AI engine · your own key</p><p>OpenAI&#x27;s models, with your own OpenAI API key.</p></div>
         </div>
         <div class="conn-card reveal">
-          <span class="conn-logo"><img src="assets/connectors/notion.svg" alt="Notion logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/notion.svg" alt="Notion logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Notion</h3><p class="conn-cat">Productivity · sign-in</p><p>Search, read and update your Notion workspace — pages and databases — after a secure sign-in.</p></div>
         </div>
       </div>
@@ -221,19 +227,19 @@
         <p class="conn-note">Ready-made connectors from the services' own makers. One click adds one — and Drelvox only lists it after the service has actually answered, so nothing here is decoration.</p>
         <div class="conn-grid">
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/github.svg" alt="GitHub logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/github.svg" alt="GitHub logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>GitHub</h3><p class="conn-cat">Developer tools</p><p>Work with your repositories, issues and pull requests.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/sentry.svg" alt="Sentry logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/sentry.svg" alt="Sentry logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Sentry</h3><p class="conn-cat">Developer tools</p><p>Find and triage your app&#x27;s errors and performance issues.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/linear.svg" alt="Linear logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/linear.svg" alt="Linear logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Linear</h3><p class="conn-cat">Productivity</p><p>Find and manage issues, projects and documents.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/atlassian.svg" alt="Atlassian (Jira &amp; Confluence) logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/atlassian.svg" alt="Atlassian (Jira &amp; Confluence) logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Atlassian (Jira &amp; Confluence)</h3><p class="conn-cat">Productivity</p><p>Search, create and manage work in Jira and Confluence.</p></div>
         </div>
         <div class="conn-card">
@@ -241,11 +247,11 @@
           <div><h3>vidIQ</h3><p class="conn-cat">Media and entertainment</p><p>YouTube research for creators: keywords, outliers, competitors and your channel&#x27;s analytics.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/adobe.svg" alt="Adobe for Creativity logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/adobe.svg" alt="Adobe for Creativity logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Adobe for Creativity</h3><p class="conn-cat">Creative</p><p>Adobe&#x27;s own tools in one connector: Photoshop, Lightroom, Illustrator, Firefly, Premiere, Express and more — working on media you upload or keep in Creative Cloud. It does not open or edit a Premiere project timeline on your computer; Adobe offers no official route for that yet.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/stripe.svg" alt="Stripe logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/stripe.svg" alt="Stripe logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Stripe</h3><p class="conn-cat">Financial services</p><p>Work with your customers, products and payments.</p></div>
         </div>
         <div class="conn-card">
@@ -253,7 +259,7 @@
           <div><h3>Context7</h3><p class="conn-cat">Developer tools</p><p>Up-to-date documentation and code examples for programming libraries.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>DeepWiki</h3><p class="conn-cat">Developer tools</p><p>Read the generated wiki for any public GitHub repository.</p></div>
         </div>
         <div class="conn-card">
@@ -265,43 +271,43 @@
           <div><h3>Exa Search</h3><p class="conn-cat">Data and analytics</p><p>Search the web and fetch pages with Exa.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/brave.svg" alt="Brave Search logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/brave.svg" alt="Brave Search logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Brave Search</h3><p class="conn-cat">Data and analytics</p><p>Search the web, news, images and places with Brave&#x27;s index.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/playwright.svg" alt="Playwright logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/playwright.svg" alt="Playwright logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Playwright</h3><p class="conn-cat">Developer tools</p><p>Let Drelvox drive a real web browser — open, click, read.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Fetch</h3><p class="conn-cat">Developer tools</p><p>Fetch a web page and turn it into clean text Drelvox can read.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Filesystem</h3><p class="conn-cat">Productivity</p><p>Read and write files in your home folder — and only there.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Memory</h3><p class="conn-cat">Productivity</p><p>A knowledge-graph memory that persists between sessions, kept on this Mac.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/git.svg" alt="Git logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/git.svg" alt="Git logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Git</h3><p class="conn-cat">Developer tools</p><p>Read, search and work with Git repositories on this Mac.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Sequential Thinking</h3><p class="conn-cat">Developer tools</p><p>A scratchpad for working through hard problems step by step.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Time</h3><p class="conn-cat">Productivity</p><p>The current time anywhere, and time-zone conversions.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>Everything</h3><p class="conn-cat">Reference</p><p>The MCP project&#x27;s reference server — a little of everything.</p></div>
         </div>
         <div class="conn-card">
-          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy"></span>
+          <span class="conn-logo"><img src="assets/connectors/modelcontextprotocol.svg" alt="Model Context Protocol logo" width="30" height="30" loading="lazy" decoding="async"></span>
           <div><h3>MCP Registry — 6,100+ more</h3><p class="conn-cat">Every published MCP server</p><p>Search the official MCP Registry from inside Drelvox and add any published server in one click — the same catalogue the big AI directories draw from.</p></div>
         </div>
         </div>
@@ -320,7 +326,7 @@
           <div class="prov-group"><h4>System <span>1 provider</span></h4><p class="prov-list">Auto (Zero-Config)</p></div>
         </div>
       </div>
-      <p class="strength-note reveal">From the journal: <a href="connectors-in-drelvox.html" style="color:var(--cyan)">Connectors in Drelvox — how they work, and why they are honest →</a></p>
+      <p class="strength-note reveal">From the journal: <a class="is-36" href="connectors-in-drelvox.html">Connectors in Drelvox — how they work, and why they are honest →</a></p>
     </div>
   </section>
 
@@ -330,9 +336,9 @@
       <div class="center reveal">
         <span class="tag">AI Council · Premium</span>
         <h2>Every AI you connect,<br>cross-checking one answer</h2>
-        <p class="lead center" style="margin:0 auto">Turn on AI Council and Drelvox stops trusting a single model. Every engine you have ticked in — ChatGPT, Muse, Gemini, DeepSeek, Qwen, Groq, OpenRouter — researches your question in parallel and drafts its own answer. Then they cross-check each other's drafts, and one lead engine merges the best of them into the single answer you see, with a note saying who worked and who was unavailable.</p>
+        <p class="lead center is-45">Turn on AI Council and Drelvox stops trusting a single model. Every engine you have ticked in — ChatGPT, Muse, Gemini, DeepSeek, Qwen, Groq, OpenRouter — researches your question in parallel and drafts its own answer. Then they cross-check each other's drafts, and one lead engine merges the best of them into the single answer you see, with a note saying who worked and who was unavailable.</p>
       </div>
-      <div class="grid3" style="margin-top:36px">
+      <div class="grid3 is-17">
         <div class="card reveal"><h3>Free routes first</h3><p>Gemini's free tier, Groq's free plan and OpenRouter's free route cost nothing within their daily limits, and Drelvox orders engines free-first. Qwen includes a one-time free quota; ChatGPT, Muse and DeepSeek run on your own paid keys. Every engine card says plainly which it is — no free claim we have not verified.</p></div>
         <div class="card reveal"><h3>Limits never stop the council</h3><p>When an engine hits its limit, Drelvox reads the provider's own reset time, skips that engine, and the rest keep working. The moment the limit resets, the engine rejoins by itself — even after an app restart. If only one engine is left, you still get its answer, honestly labelled.</p></div>
         <div class="card reveal"><h3>Actions run once</h3><p>Only the lead engine can use tools and connectors, so a task is never done twice. The other engines think and critique — they cannot act. Council answers take longer than single-engine ones, and each engine bills your own account; both facts are stated in the app before you switch it on. Council runs on your own keys, never on Drelvox Cloud.</p></div>
@@ -344,7 +350,7 @@
   <section class="tight">
     <div class="wrap">
       <div class="split">
-        <div class="reveal" style="order:2">
+        <div class="reveal is-39">
           <span class="tag">Your World · Preview</span>
           <h2>Three finds a day.<br>Preview today, personal next.</h2>
           <p class="lead">Your World is a preview right now: the app shows no sample picks — the examples on this page are illustrations of the shape of the idea, and in the app Your World stays empty until real picks exist. Personal picks — chosen from what Drelvox remembers about your interests — are still being built. There are no affiliate links and no sponsored picks in Drelvox today; if that ever changes, any paid pick will be labelled "Sponsored" right on the pick, never disguised.</p>
@@ -353,12 +359,12 @@
             <li><span><b>Short by design</b> — three picks, two minutes, done. No infinite feed.</span></li>
             <li><span><b>Honest labels, always</b> — if a paid pick ever appears, it will say "Sponsored" right on the pick.</span></li>
           </ul>
-          <div style="margin-top:24px"><a class="btn ghost small" href="journal.html">See a sample day →</a></div>
+          <div class="is-37"><a class="btn ghost small" href="journal.html">See a sample day →</a></div>
         </div>
-        <div class="reveal d1" style="order:1">
-          <div class="pick"><span class="n">1</span><div><h3 style="font-size:16.5px">The tiny studio mic everyone's talking about <span class="sponsored">· Sample pick</span></h3><p>An example pick, shown to preview the daily card.</p></div></div>
-          <div class="pick"><span class="n">2</span><div><h3 style="font-size:16.5px">A 9-minute history of the samosa <span class="sponsored">· Sample pick</span></h3><p>An example pick — two minutes, then it is done.</p></div></div>
-          <div class="pick"><span class="n">3</span><div><h3 style="font-size:16.5px">Sketchbook paper, restocked <span class="sponsored">· Sample pick</span></h3><p>An example of the kind of find Your World is being built to leave you.</p></div></div>
+        <div class="reveal d1 is-40">
+          <div class="pick"><span class="n">1</span><div><h3 class="is-46">The tiny studio mic everyone's talking about <span class="sponsored">· Sample pick</span></h3><p>An example pick, shown to preview the daily card.</p></div></div>
+          <div class="pick"><span class="n">2</span><div><h3 class="is-46">A 9-minute history of the samosa <span class="sponsored">· Sample pick</span></h3><p>An example pick — two minutes, then it is done.</p></div></div>
+          <div class="pick"><span class="n">3</span><div><h3 class="is-46">Sketchbook paper, restocked <span class="sponsored">· Sample pick</span></h3><p>An example of the kind of find Your World is being built to leave you.</p></div></div>
         </div>
       </div>
     </div>
@@ -370,7 +376,7 @@
       <div class="cta-band reveal">
         <span class="tag violet">Available now — free</span>
         <h2>Drelvox on your phone 📱</h2>
-        <p class="lead center" style="margin:0 auto">The free Android app is the full Drelvox on your phone — same beings, voice, memory, connectors and settings, no Mac needed. Pairing with Drelvox on your Mac over your own Wi-Fi is optional, if you want the Mac as the brain.</p>
+        <p class="lead center is-45">The free Android app is the full Drelvox on your phone — same beings, voice, memory, connectors and settings, no Mac needed. Pairing with Drelvox on your Mac over your own Wi-Fi is optional, if you want the Mac as the brain.</p>
       </div>
     </div>
   </section>
@@ -382,11 +388,11 @@
         <p class="kicker">Premium extras</p>
         <h2>Where Drelvox goes further</h2>
       </div>
-      <div class="grid g2" style="margin-top:44px">
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect style="--d:.05s" x="3" y="4.5" width="18" height="12" rx="2.2"/><path style="--d:.3s" d="M9.5 20.5h5"/><path style="--d:.45s" d="M12 16.5v4"/></svg></div><h3>Mac-first, truly native</h3><p>Tap-to-talk and hands-free voice, AppleScript-powered Mac control, and your API keys stored only on your Mac. Drelvox feels like it shipped with your Mac — because it was designed for nothing else.</p></div>
-        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="--d:.05s" cx="12" cy="12" r="8.6"/><ellipse style="--d:.25s" cx="12" cy="12" rx="3.9" ry="8.6"/><path style="--d:.45s" d="M3.6 9.4h16.8"/><path style="--d:.55s" d="M3.6 14.6h16.8"/></svg></div><h3>Urdu &amp; Hindi at launch</h3><p>Most AI assistants speak English and stop there. Drelvox launches with English, Urdu and Hindi — voice and chat — with more languages on the way.</p></div>
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse style="--d:.05s" cx="12" cy="5.6" rx="7" ry="2.7"/><path style="--d:.2s" d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6"/><path style="--d:.4s" d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></div><h3>Deeper memory, your controls</h3><p>Structured facts plus episodic recall, ranked by relevance — and a memory viewer that keeps you the owner of everything Drelvox knows.</p></div>
-        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="--d:.05s" d="M11 3.8l1.6 4.6 4.6 1.6-4.6 1.6L11 16.2l-1.6-4.6-4.6-1.6 4.6-1.6Z"/><path class="pulse" style="--d:.4s" d="M18.4 15.4l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75Z"/></svg></div><h3>A living interface</h3><p>The app's core visual breathes with the conversation — listening, thinking, speaking — with memory, character and skills visibly alive. Premium is a feeling, and Drelvox is built to feel it.</p></div>
+      <div class="grid g2 is-8">
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="is-9" x="3" y="4.5" width="18" height="12" rx="2.2"/><path class="is-13" d="M9.5 20.5h5"/><path class="is-11" d="M12 16.5v4"/></svg></div><h3>Mac-first, truly native</h3><p>Tap-to-talk and hands-free voice, AppleScript-powered Mac control, and your API keys stored only on your Mac. Drelvox feels like it shipped with your Mac — because it was designed for nothing else.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="is-9" cx="12" cy="12" r="8.6"/><ellipse class="is-10" cx="12" cy="12" rx="3.9" ry="8.6"/><path class="is-11" d="M3.6 9.4h16.8"/><path class="is-12" d="M3.6 14.6h16.8"/></svg></div><h3>Urdu &amp; Hindi at launch</h3><p>Most AI assistants speak English and stop there. Drelvox launches with English, Urdu and Hindi — voice and chat — with more languages on the way.</p></div>
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="is-9" cx="12" cy="5.6" rx="7" ry="2.7"/><path class="is-15" d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6"/><path class="is-16" d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></div><h3>Deeper memory, your controls</h3><p>Structured facts plus episodic recall, ranked by relevance — and a memory viewer that keeps you the owner of everything Drelvox knows.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="is-9" d="M11 3.8l1.6 4.6 4.6 1.6-4.6 1.6L11 16.2l-1.6-4.6-4.6-1.6 4.6-1.6Z"/><path class="pulse is-16" d="M18.4 15.4l.75 2.05 2.05.75-2.05.75-.75 2.05-.75-2.05-2.05-.75 2.05-.75Z"/></svg></div><h3>A living interface</h3><p>The app's core visual breathes with the conversation — listening, thinking, speaking — with memory, character and skills visibly alive. Premium is a feeling, and Drelvox is built to feel it.</p></div>
       </div>
     </div>
   </section>
@@ -397,8 +403,8 @@
       <div class="cta-band reveal">
         <p class="kicker">All of it, one character</p>
         <h2>Voice, memory, hands —<br><span class="grad-text">and a face you choose.</span></h2>
-        <p class="lead center" style="margin:0 auto">Camera off until you say so. A memory database that lives on your Mac. Careful answers — double-checked on your own API key. And one honest price: $40 for life, or Cloud from $10 a month.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-45">Camera off until you say so. A memory database that lives on your Mac. Careful answers — double-checked on your own API key. And one honest price: $40 for life, or Cloud from $10 a month.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="pricing.html">See Drelvox pricing</a>
           <a class="btn ghost" href="download.html">Download free</a>
         </div>
@@ -419,23 +425,23 @@
         </div>
         <div class="reveal d1">
           <div class="card"><h3>📱 The same character</h3><p>Pick up the conversation where your Mac left it — your being, your history and your settings, on the phone in your hand.</p></div>
-          <div class="card" style="margin-top:16px"><h3>🔒 Nothing moves house</h3><p>The app talks to your own Mac on your own network. Memory and keys stay on the Mac, exactly where they have always been.</p></div>
+          <div class="card is-47"><h3>🔒 Nothing moves house</h3><p>The app talks to your own Mac on your own network. Memory and keys stay on the Mac, exactly where they have always been.</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="tight" id="privacy">
-    <div class="wrap" style="max-width:860px">
+    <div class="wrap is-48">
       <div class="cta-band reveal">
         <p class="kicker">Privacy</p>
         <h2>Your memory stays on your Mac 🔒</h2>
-        <p class="lead center" style="margin:0 auto">Everything Drelvox remembers about you lives in a database on your own machine, and we will never sell user data or memories. To generate a reply, your message, the recent conversation and the memory facts used as context are sent to the AI that answers: through Drelvox Cloud to our AI provider on Cloud and free replies, or directly to your own provider with your own API key. Spoken replies send the reply text to the voice engine in use (an online engine, or the built-in macOS voice which stays on your Mac), and hands-free mode keeps the microphone listening while it is on. The full picture is in the <a href="privacy.html">Privacy Policy</a>.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-45">Everything Drelvox remembers about you lives in a database on your own machine, and we will never sell user data or memories. To generate a reply, your message, the recent conversation and the memory facts used as context are sent to the AI that answers: through Drelvox Cloud to our AI provider on Cloud and free replies, or directly to your own provider with your own API key. Spoken replies send the reply text to the voice engine in use (an online engine, or the built-in macOS voice which stays on your Mac), and hands-free mode keeps the microphone listening while it is on. The full picture is in the <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="download.html">Download Drelvox free</a>
           <a class="btn ghost" href="pricing.html">See pricing</a>
         </div>
-        <p class="lead center" style="margin:18px auto 0;font-size:15px">From the journal: <a href="why-drelvox-lives-on-your-mac.html">Why Drelvox lives on your Mac, not in the cloud →</a></p>
+        <p class="lead center is-49">From the journal: <a href="why-drelvox-lives-on-your-mac.html">Why Drelvox lives on your Mac, not in the cloud →</a></p>
       </div>
     </div>
   </section>
@@ -454,19 +460,20 @@
       </div>
     </div>
   </section>
+<section class="section"><div class="wrap"><h2>Go deeper</h2><p>New here? Start with <a href="what-is-drelvox.html">what Drelvox is</a>, see <a href="connectors-in-drelvox.html">how connectors link your services</a>, <a href="meet-the-beings.html">meet the six beings</a>, and read <a href="why-drelvox-lives-on-your-mac.html">why Drelvox lives on your Mac</a>.</p></div></section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -475,14 +482,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -491,13 +498,11 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>

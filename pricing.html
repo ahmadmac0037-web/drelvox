@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — Drelvox, the AI Desktop Assistant for Mac</title>
-<meta name="description" content="Pricing for Drelvox, the AI desktop assistant for Mac: $40 once, yours for life on up to 3 Macs. Optional Drelvox Cloud — Basic $10/month, Power $30/month. Pay by card or crypto (USDT); JazzCash / EasyPaisa coming soon.">
+<meta name="description" content="Pricing for Drelvox, the AI desktop assistant for Mac: $40 once for life on up to 3 Macs. Optional Cloud Basic $10/month, Power $30/month.">
 <link rel="canonical" href="https://drelvox.netlify.app/pricing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drelvox">
 <meta property="og:title" content="Pricing — Drelvox, the AI Desktop Assistant for Mac">
 <meta property="og:description" content="Pricing for Drelvox, the AI desktop assistant for Mac: $40 once, yours for life on up to 3 Macs. Optional Drelvox Cloud — Basic $10/month, Power $30/month. Pay by card or crypto (USDT); JazzCash / EasyPaisa coming soon.">
 <meta property="og:url" content="https://drelvox.netlify.app/pricing.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="Pricing — Drelvox, the AI Desktop Assistant for Mac">
 <meta name="twitter:description" content="Pricing for Drelvox, the AI desktop assistant for Mac: $40 once, yours for life on up to 3 Macs. Optional Drelvox Cloud — Basic $10/month, Power $30/month. Pay by card or crypto (USDT); JazzCash / EasyPaisa coming soon.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,9 +61,12 @@
     "url": "https://drelvox.netlify.app/",
     "email": "drelvosupport@gmail.com",
     "logo": "https://drelvox.netlify.app/assets/logo.webp"
-  }
+  },
+  "softwareVersion": "2.1.5",
+  "downloadUrl": "https://drelvox.netlify.app/download.html"
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -68,15 +74,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html">Characters</a>
       <a href="pricing.html" class="active">Pricing</a>
@@ -86,16 +94,16 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">Pricing</p>
       <h1>Pay once.<br><span class="grad-text">Own it for life.</span></h1>
-      <p class="lead" style="margin-top:18px">Drelvox is not rented. One Lifetime payment makes the app yours — then you choose how the AI runs: your own API key, or our Cloud. Cloud plans also stand on their own: you can subscribe to Cloud without Lifetime. Free use includes 30 Cloud messages a day.</p>
+      <p class="lead is-4">Drelvox is not rented. One Lifetime payment makes the app yours — then you choose how the AI runs: your own API key, or our Cloud. Cloud plans also stand on their own: you can subscribe to Cloud without Lifetime. Free use includes 30 Cloud messages a day.</p>
     </div>
   </section>
 
@@ -106,13 +114,13 @@
           <span class="badge-pop">Start here</span>
           <div class="pname">Lifetime</div>
           <div class="price">$40 <small>one-time</small></div>
-          <p class="pdesc">The app is yours for life, on up to <b style="color:var(--text)">3 Macs</b>.</p>
+          <p class="pdesc">The app is yours for life, on up to <b class="is-26">3 Macs</b>.</p>
           <ul>
             <li>All updates of this generation, delivered automatically</li>
-            <li><b style="color:var(--text)">First month of Drelvox Cloud free</b> — at Cloud Basic limits, for 30 days from your first Cloud use</li>
+            <li><b class="is-26">First month of Drelvox Cloud free</b> — at Cloud Basic limits, for 30 days from your first Cloud use</li>
             <li>After that: your own API keys, with no limits from us — or keep Cloud</li>
             <li>Every character, every feature, unlocked</li>
-            <li>Connectors included — Google services, AI engines and the one-click directory</li>
+            <li>Connectors included — AI engines and the one-click directory (Google services coming soon)</li>
             <li>Email support from a real human</li>
             <li>Free standalone Android app — full Drelvox on your phone, no Mac needed (Mac pairing optional)</li>
           </ul>
@@ -153,8 +161,8 @@
         <span class="pay-chip">₿ Crypto (USDT)</span>
         <span class="pay-chip">📱 JazzCash / EasyPaisa — coming soon</span>
       </div>
-      <p class="center reveal" style="margin-top:24px"><a class="btn ghost" href="account.html">Sign in to your account</a></p>
-      <p class="center reveal" style="color:var(--faint);font-size:14px;margin-top:16px">Clicking Buy lets you choose how to pay. Card checkout is instant — your licence key arrives by email; paste it in Drelvox Settings to unlock Premium. Crypto (USDT on BNB Smart Chain) activates after we confirm your payment. JazzCash / EasyPaisa local payment for Pakistan is coming soon.</p>
+      <p class="center reveal is-37"><a class="btn ghost" href="account.html">Sign in to your account</a></p>
+      <p class="center reveal is-63">Clicking Buy lets you choose how to pay. Card checkout is instant — your licence key arrives by email; paste it in Drelvox Settings to unlock Premium. Crypto (USDT on BNB Smart Chain) activates after we confirm your payment. JazzCash / EasyPaisa local payment for Pakistan is coming soon. <a href="after-checkout.html">Already paid, or closed checkout without finishing?</a></p>
     </div>
   </section>
 
@@ -166,7 +174,7 @@
         <h2>Two ways to run the brain</h2>
         <p class="lead">Lifetime buys the app; Cloud can also be bought on its own. The thinking itself runs one of two ways — your choice, switchable any time.</p>
       </div>
-      <div class="grid g2" style="margin-top:44px">
+      <div class="grid g2 is-8">
         <div class="card reveal">
           <span class="tag">Option 1</span>
           <h3>🔑 Your own API key</h3>
@@ -190,7 +198,7 @@
           <h2>Six beings. Included,<br>not sold separately.</h2>
           <p class="lead">Aurel is free for everyone. The other five Premium beings — each with its own matched voice — come included with Lifetime and with every Cloud plan. There are no separate voice or character packs to buy.</p>
         </div>
-        <div class="grid reveal d1" style="gap:16px">
+        <div class="grid reveal d1 is-38">
           <div class="card"><h3>Exact Cloud limits</h3><p>Free: 30 messages a day, 900 a month, up to 5 a minute. Cloud Basic: 300 a day, 6,000 a month, up to 20 a minute. Cloud Power: 1,050 a day, 21,000 a month, up to 40 a minute. The per-minute cap is a fair-use guard; daily limits reset at midnight UTC, monthly limits on the 1st (UTC).</p></div>
           <div class="card"><h3>Shared across your Macs</h3><p>Cloud limits belong to your licence, not to one machine — use Drelvox on more than one Mac and they share the same daily and monthly allowance. Lifetime's free Cloud month runs at Basic limits for 30 days from your first Cloud use.</p></div>
         </div>
@@ -200,18 +208,18 @@
 
   <!-- TERMS -->
   <section class="tight">
-    <div class="wrap" style="max-width:860px">
+    <div class="wrap is-48">
       <div class="center reveal">
         <p class="kicker">The fine print, in plain words</p>
         <h2>Fair terms</h2>
       </div>
-      <div class="grid" style="margin-top:36px">
+      <div class="grid is-17">
         <div class="card reveal"><h3>Refunds</h3><p>Lifetime is delivered on payment confirmation and is a final sale. A Cloud month that has started is not refundable — but if we cannot give you working access, you get a full refund, and duplicate payments are always returned.</p></div>
-        <div class="card reveal"><h3>Renewals</h3><p>Card plans renew monthly until you cancel: sign in at <a href="https://users.freemius.com" target="_blank" rel="noopener">users.freemius.com</a> with your purchase email, open Licenses (or Renewals &amp; Billing) and choose Cancel Auto-Renew — Cloud stays active to the end of the paid month. Or email support and we will cancel it for you. Crypto payments cover one month at a time and never auto-renew; a crypto Cloud key expires about a month after issue, and renewing means paying again and emailing the new transaction hash.</p></div>
+        <div class="card reveal"><h3>Renewals</h3><p>Card plans renew monthly until you cancel: sign in at <a href="https://customers.freemius.com" target="_blank" rel="noopener">customers.freemius.com</a> with your purchase email, open Licenses (or Renewals &amp; Billing) and choose Cancel Auto-Renew — Cloud stays active to the end of the paid month. Or email support and we will cancel it for you. Crypto payments cover one month at a time and never auto-renew; a crypto Cloud key expires about a month after issue, and renewing means paying again and emailing the new transaction hash.</p></div>
         <div class="card reveal"><h3>Cloud capacity, honestly</h3><p>Drelvox Cloud runs on shared capacity. Your plan limits above are the maximum we meter for you; at very busy times a reply may occasionally pause with a plain “very busy” message rather than fail silently. If that ever blocks a paying customer, email support — and remember your own API key always works with no limits from us.</p></div>
         <div class="card reveal"><h3>Usage limits</h3><p>Free use includes 30 messages a day (900 a month), and connectors are a Premium feature — included with Lifetime and Cloud plans. Cloud Basic includes 300 messages a day and 6,000 a month; Cloud Power 1,050 a day and 21,000 a month, with fair-use per-minute caps (20 and 40). Limits are shared across your Macs, so the price can stay flat and fair.</p></div>
       </div>
-      <div class="center reveal" style="margin-top:34px">
+      <div class="center reveal is-58">
         <a class="btn primary" href="download.html">Download Drelvox free</a>
       </div>
     </div>
@@ -237,13 +245,13 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -252,14 +260,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -268,13 +276,11 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 <script src="counting.js" defer></script>
 <script src="checkout.js" defer></script>
 </body>

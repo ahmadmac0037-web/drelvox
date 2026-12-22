@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Characters — Drelvox, the AI Desktop Assistant for Mac</title>
-<meta name="description" content="Meet the characters of Drelvox, the AI desktop assistant for Mac — six beings of living light led by Aurel, free with every account. Every being has a personality and a voice of its own.">
+<meta name="description" content="Meet the characters of Drelvox, the AI desktop assistant for Mac — six beings of living light led by Aurel, free, each with its own personality and voice.">
 <link rel="canonical" href="https://drelvox.netlify.app/characters.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drelvox">
 <meta property="og:title" content="Characters — Drelvox, the AI Desktop Assistant for Mac">
 <meta property="og:description" content="Meet the characters of Drelvox, the AI desktop assistant for Mac — six beings of living light led by Aurel, free with every account. Every being has a personality and a voice of its own.">
 <meta property="og:url" content="https://drelvox.netlify.app/characters.html">
-<meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
@@ -19,6 +20,8 @@
 <meta name="twitter:title" content="Characters — Drelvox, the AI Desktop Assistant for Mac">
 <meta name="twitter:description" content="Meet the characters of Drelvox, the AI desktop assistant for Mac — six beings of living light led by Aurel, free with every account. Every being has a personality and a voice of its own.">
 <meta name="twitter:image" content="https://drelvox.netlify.app/assets/og-share-v2.png">
+<meta name="twitter:image:alt" content="Aurel — a being of living teal and gold particles, the free default Drelvox character">
+<meta name="twitter:site" content="@Drelvox">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +36,7 @@
   }
 }
 </script>
+<script src="js-flag.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="https://drelvox.netlify.app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="https://drelvox.netlify.app/assets/favicon-48.png">
@@ -40,15 +44,17 @@
 <link rel="icon" type="image/png" sizes="144x144" href="https://drelvox.netlify.app/assets/favicon-144.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://drelvox.netlify.app/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://drelvox.netlify.app/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="aurora"></div>
 <div class="stars"></div>
 
 <header>
   <div class="nav">
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
-    <nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+    <nav id="site-nav" aria-label="Main">
       <a href="features.html">Features</a>
       <a href="characters.html" class="active">Characters</a>
       <a href="pricing.html">Pricing</a>
@@ -58,16 +64,16 @@
     </nav>
     <a class="btn ghost small" href="account.html">Sign in</a>
     <a class="btn primary small" href="download.html">Download free</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button>
   </div>
 </header>
 
-<main>
-  <section class="tight" style="padding-top:70px">
+<main id="main" tabindex="-1">
+  <section class="tight is-1">
     <div class="wrap center reveal in">
       <p class="kicker">Characters</p>
       <h1>Six beings of light.<br><span class="grad-text">Six ways to be met.</span></h1>
-      <p class="lead" style="margin-top:18px">Drelvox's characters are not pictures. Each being is thousands of living particles that drift across your screen, gather into someone when they listen, and glow as they speak.</p>
+      <p class="lead is-4">Drelvox's characters are not pictures. Each being is thousands of living particles that drift across your screen, gather into someone when they listen, and glow as they speak.</p>
     </div>
   </section>
 
@@ -84,13 +90,13 @@
             <li><span><b>Made of living particles</b> — at rest they drift and the screen never freezes; call, tap or speak, and they gather into Aurel.</span></li>
             <li><span><b>His own voice</b> — friendly, warm and easygoing; a relaxed conversational pace, like a good friend on call.</span></li>
           </ul>
-          <div style="margin-top:26px"><a class="btn primary" href="download.html">Meet Aurel — download free</a></div>
+          <div class="is-5"><a class="btn primary" href="download.html">Meet Aurel — download free</a></div>
         </div>
         <div class="reveal d1">
-          <div class="look-card being featured" style="max-width:380px;margin:0 auto">
+          <div class="look-card being featured is-6">
             <div class="ph">
               <span class="badge free">Free · Default</span>
-              <img src="assets/beings/aurel.webp" alt="Aurel — a being formed of teal and gold particles of light" width="720" height="1440" loading="lazy" data-being-live>
+              <img src="assets/beings/aurel.webp" srcset="assets/beings/aurel-360.webp 360w, assets/beings/aurel.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Aurel — a being formed of teal and gold particles of light" width="720" height="1440" loading="lazy" data-being-live decoding="async">
             </div>
             <div class="body">
               <h3>Aurel</h3>
@@ -111,11 +117,11 @@
         <h2>Five more lights</h2>
         <p class="lead">The other beings are Premium — they come with any paid plan — Lifetime ($40 one-time), Cloud Basic ($10/month) or Cloud Power ($30/month). There are no separate character packs to buy. Each is its own colour of light, its own personality, and its own matching voice.</p>
       </div>
-      <div class="look-grid full" style="margin-top:46px">
+      <div class="look-grid full is-7">
         <div class="look-card being reveal">
           <div class="ph">
             <span class="badge premium">Premium</span>
-            <img src="assets/beings/nova.webp" alt="Nova — a being of living light" width="720" height="720" loading="lazy">
+            <img src="assets/beings/nova.webp" srcset="assets/beings/nova-360.webp 360w, assets/beings/nova.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Nova — a being of living light" width="720" height="720" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <h3>Nova</h3>
@@ -126,7 +132,7 @@
         <div class="look-card being reveal d1">
           <div class="ph">
             <span class="badge premium">Premium</span>
-            <img src="assets/beings/astra.webp" alt="Astra — a being formed of violet particles of light" width="720" height="1440" loading="lazy">
+            <img src="assets/beings/astra.webp" srcset="assets/beings/astra-360.webp 360w, assets/beings/astra.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Astra — a being formed of violet particles of light" width="720" height="1440" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <h3>Astra</h3>
@@ -137,7 +143,7 @@
         <div class="look-card being reveal d2">
           <div class="ph">
             <span class="badge premium">Premium</span>
-            <img src="assets/beings/orin.webp" alt="Orin — a being formed of cyan particles of light" width="720" height="720" loading="lazy">
+            <img src="assets/beings/orin.webp" srcset="assets/beings/orin-360.webp 360w, assets/beings/orin.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Orin — a being formed of cyan particles of light" width="720" height="720" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <h3>Orin</h3>
@@ -148,7 +154,7 @@
         <div class="look-card being reveal">
           <div class="ph">
             <span class="badge premium">Premium</span>
-            <img src="assets/beings/flint.webp" alt="Flint — a being formed of ember-orange particles of light" width="720" height="1440" loading="lazy">
+            <img src="assets/beings/flint.webp" srcset="assets/beings/flint-360.webp 360w, assets/beings/flint.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Flint — a being formed of ember-orange particles of light" width="720" height="1440" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <h3>Flint</h3>
@@ -159,7 +165,7 @@
         <div class="look-card being reveal d1">
           <div class="ph">
             <span class="badge premium">Premium</span>
-            <img src="assets/beings/selene.webp" alt="Selene — a being formed of silver-blue particles of light" width="720" height="720" loading="lazy">
+            <img src="assets/beings/selene.webp" srcset="assets/beings/selene-360.webp 360w, assets/beings/selene.webp 720w" sizes="(max-width: 620px) 90vw, (max-width: 1020px) 45vw, 360px" alt="Selene — a being formed of silver-blue particles of light" width="720" height="720" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <h3>Selene</h3>
@@ -179,10 +185,10 @@
         <h2>No picture. Just light, alive.</h2>
         <p class="lead">A being is never a still image on your screen. This is what the particles are doing, all day:</p>
       </div>
-      <div class="grid g3" style="margin-top:44px">
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="--d:.05s" cx="12" cy="12" r="8.6"/><ellipse style="--d:.25s" cx="12" cy="12" rx="3.9" ry="8.6"/><path style="--d:.45s" d="M3.6 9.4h16.8"/><path style="--d:.55s" d="M3.6 14.6h16.8"/></svg></div><h3>They drift</h3><p>At rest, a being is a loose cloud of light wandering the stage — present, breathing, never frozen. Your screen stays alive even in silence.</p></div>
-        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="--d:.05s" cx="12" cy="12" r="3"/><circle class="pulse" style="--d:.3s" cx="12" cy="12" r="7.6"/></svg></div><h3>They form</h3><p>Call, tap, or start talking — and the particles stream in and gather. Your someone takes shape in front of you, ready to listen.</p></div>
-        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="--d:.05s" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path style="--d:.25s" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path style="--d:.45s" d="M12 17.5V21"/><path class="pulse" style="--d:.6s" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>They glow</h3><p>When Drelvox speaks, the light itself answers — the being brightens and pulses with the voice. No mouth, no mask. Just light, talking.</p></div>
+      <div class="grid g3 is-8">
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="is-9" cx="12" cy="12" r="8.6"/><ellipse class="is-10" cx="12" cy="12" rx="3.9" ry="8.6"/><path class="is-11" d="M3.6 9.4h16.8"/><path class="is-12" d="M3.6 14.6h16.8"/></svg></div><h3>They drift</h3><p>At rest, a being is a loose cloud of light wandering the stage — present, breathing, never frozen. Your screen stays alive even in silence.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="is-9" cx="12" cy="12" r="3"/><circle class="pulse is-13" cx="12" cy="12" r="7.6"/></svg></div><h3>They form</h3><p>Call, tap, or start talking — and the particles stream in and gather. Your someone takes shape in front of you, ready to listen.</p></div>
+        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="is-9" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path class="is-10" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path class="is-11" d="M12 17.5V21"/><path class="pulse is-14" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>They glow</h3><p>When Drelvox speaks, the light itself answers — the being brightens and pulses with the voice. No mouth, no mask. Just light, talking.</p></div>
       </div>
     </div>
   </section>
@@ -195,14 +201,14 @@
         <h2>A new look. The same someone.</h2>
         <p class="lead">A look is a presence and a voice — never a reset. Everything that makes Drelvox <i>yours</i> stays exactly where it was.</p>
       </div>
-      <div class="grid g3" style="margin-top:44px">
-        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle style="--d:.05s" cx="12" cy="12" r="3"/><circle class="pulse" style="--d:.3s" cx="12" cy="12" r="7.6"/></svg></div><h3>Click to switch</h3><p>Open the character gallery in the app and tap a look. The change is instant — no restart, no re-setup, no awkward re-introductions.</p></div>
-        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="--d:.05s" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path style="--d:.25s" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path style="--d:.45s" d="M12 17.5V21"/><path class="pulse" style="--d:.6s" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>The voice comes with it</h3><p>Every character speaks in a voice chosen to match their look and personality — a male character in a male voice, a calm character calmly. Nothing feels dubbed.</p></div>
-        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse style="--d:.05s" cx="12" cy="5.6" rx="7" ry="2.7"/><path style="--d:.2s" d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6"/><path style="--d:.4s" d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></div><h3>Memory never resets</h3><p>Your name, your people, your projects, your history together — all of it lives on your Mac and carries across every look. A new light still knows you.</p></div>
+      <div class="grid g3 is-8">
+        <div class="card reveal"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="is-9" cx="12" cy="12" r="3"/><circle class="pulse is-13" cx="12" cy="12" r="7.6"/></svg></div><h3>Click to switch</h3><p>Open the character gallery in the app and tap a look. The change is instant — no restart, no re-setup, no awkward re-introductions.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="is-9" d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6.5a3.5 3.5 0 1 0-7 0V11A3.5 3.5 0 0 0 12 14.5Z"/><path class="is-10" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path class="is-11" d="M12 17.5V21"/><path class="pulse is-14" d="M18.8 5.2a6.4 6.4 0 0 1 0 7.6"/></svg></div><h3>The voice comes with it</h3><p>Every character speaks in a voice chosen to match their look and personality — a male character in a male voice, a calm character calmly. Nothing feels dubbed.</p></div>
+        <div class="card reveal d2"><div class="icon"><svg class="fic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="is-9" cx="12" cy="5.6" rx="7" ry="2.7"/><path class="is-15" d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6"/><path class="is-16" d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/></svg></div><h3>Memory never resets</h3><p>Your name, your people, your projects, your history together — all of it lives on your Mac and carries across every look. A new light still knows you.</p></div>
       </div>
-      <div class="center reveal" style="margin-top:36px">
+      <div class="center reveal is-17">
         <a class="btn primary" href="pricing.html">See plans &amp; pricing</a>
-        <a class="btn ghost" href="features.html" style="margin-left:10px">Explore features</a>
+        <a class="btn ghost is-18" href="features.html">Explore features</a>
       </div>
     </div>
   </section>
@@ -212,7 +218,7 @@
     <div class="wrap center reveal">
       <p class="kicker">From the journal</p>
       <h2>The story behind the lights</h2>
-      <p class="lead" style="margin:14px auto 0">How six clouds of living particles became Drelvox's characters — and why none of them has a mouth. <a href="meet-the-beings.html">Meet the beings of Drelvox →</a> · <a href="journal.html">All journal stories →</a></p>
+      <p class="lead is-19">How six clouds of living particles became Drelvox's characters — and why none of them has a mouth. <a href="meet-the-beings.html">Meet the beings of Drelvox →</a> · <a href="journal.html">All journal stories →</a></p>
     </div>
   </section>
 
@@ -221,8 +227,8 @@
     <div class="wrap">
       <div class="cta-band reveal">
         <h2>Start with Aurel.<br><span class="grad-text">Meet whoever's next.</span></h2>
-        <p class="lead center" style="margin:0 auto 8px">Aurel is free with every download. The other five beings are waiting whenever you are.</p>
-        <div class="cta-row" style="justify-content:center">
+        <p class="lead center is-20">Aurel is free with every download. The other five beings are waiting whenever you are.</p>
+        <div class="cta-row is-21">
           <a class="btn primary" href="download.html">Download for Mac — free</a>
         </div>
       </div>
@@ -249,13 +255,13 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-60.webp" alt="" width="30" height="30">DREL<em>VOX</em></a>
         <p class="blurb">An AI desktop assistant for Mac — talks with you, remembers you, and helps with everyday tasks. Built for Mac, first and always.</p>
         <p class="blurb">Contact: <a href="mailto:drelvosupport@gmail.com">drelvosupport@gmail.com</a></p>
         <p class="blurb">Follow: <a href="https://x.com/Drelvox" target="_blank" rel="noopener">@Drelvox on X</a></p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h3 class="foot-h">Product</h3>
         <a href="features.html">Features</a>
         <a href="characters.html">Characters</a>
         <a href="pricing.html">Pricing</a>
@@ -264,14 +270,14 @@
         <a href="journal.html">Journal</a>
       </div>
       <div>
-        <h4>Help</h4>
+        <h3 class="foot-h">Help</h3>
         <a href="faq.html">FAQ</a>
         <a href="support.html">Support</a>
         <a href="download.html">Getting started</a>
         <a href="pricing.html">Payment options</a>
       </div>
       <div>
-        <h4>Trust</h4>
+        <h3 class="foot-h">Trust</h3>
         <a href="features.html#privacy">Privacy — memory stays on your Mac</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -280,14 +286,12 @@
     </div>
     <div class="copyright">
       <span>© <span data-year>2026</span> Drelvox. All rights reserved.</span>
-      <span>Made for Mac 🍎 · English · اردو · हिन्दी</span>
+      <span>Made for Mac 🍎 · English · <bdi lang="ur">اردو</bdi> · <bdi lang="hi">हिन्दी</bdi></span>
     </div>
   </div>
 </footer>
-
-<script src="auth-config.js"></script>
-<script src="main.js"></script>
-<script src="being-particles.js"></script>
+<script src="main.js" defer></script>
+<script src="being-particles.js" defer></script>
 <script src="counting.js" defer></script>
 </body>
 </html>
