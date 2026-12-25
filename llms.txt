@@ -15,5 +15,6 @@ Drelvox is software: a Mac app (macOS 13 or later) with six beings of living lig
 
 ## Official profiles
 - X: https://x.com/Drelvox
+- Instagram: https://www.instagram.com/drelvox_ai
 - GitHub: https://github.com/ahmadmac0037-web/drelvox
 - Support: drelvosupport@gmail.com
