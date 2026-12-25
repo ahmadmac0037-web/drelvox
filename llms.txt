@@ -1,0 +1,19 @@
+# Drelvox
+
+> Drelvox is the AI desktop assistant for Mac — an AI character that lives inside your Mac, talks with you in a real voice, remembers you, and helps around your Mac. Free to download; Lifetime is $40 one-time. Also available as a free Android app and in the browser.
+
+Drelvox is software: a Mac app (macOS 13 or later) with six beings of living light — Aurel is free, the other five unlock with Premium. Memory stays on the user's Mac and is never sold. Premium includes 6,100+ connectors via the MCP Registry, Drelvox Cloud, and engines including Muse and OmniRoute with your own keys.
+
+## Pages
+- [Home](https://drelvox.netlify.app/): What Drelvox is, download free.
+- [What is Drelvox?](https://drelvox.netlify.app/what-is-drelvox.html): Definition and explanation.
+- [Download](https://drelvox.netlify.app/download.html): Mac 2.1.6 and Android 1.0.24.
+- [Pricing](https://drelvox.netlify.app/pricing.html): Free, Lifetime $40, Cloud Basic $10/month, Cloud Power $30/month.
+- [Features](https://drelvox.netlify.app/features.html)
+- [FAQ](https://drelvox.netlify.app/faq.html)
+- [Connectors](https://drelvox.netlify.app/connectors-in-drelvox.html)
+
+## Official profiles
+- X: https://x.com/Drelvox
+- GitHub: https://github.com/ahmadmac0037-web/drelvox
+- Support: drelvosupport@gmail.com
